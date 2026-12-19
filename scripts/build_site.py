@@ -5,6 +5,7 @@ Reads data/books.json and generates:
   - index.html
   - books/<slug>.html (all books)
   - about.html
+  - 404.html
   - sitemap.xml
   - feed.xml (Atom 1.0)
   - opds.xml (OPDS 1.2 acquisition catalog)
@@ -980,6 +981,66 @@ def split_authors(author):
     return {"@type": "Person", "name": author}
 
 
+
+WORDS_PER_MINUTE = 250
+
+
+def format_words(n):
+    """Approximate word count: 16190 -> '~16k', 572327 -> '~572k'."""
+    if n < 1000:
+        return f"~{n}"
+    if n < 10000:
+        return "~" + f"{n / 1000:.1f}".rstrip("0").rstrip(".") + "k"
+    return f"~{round(n / 1000)}k"
+
+
+def format_reading_time(n, wpm=WORDS_PER_MINUTE):
+    """Estimated reading time at wpm words per minute, rounded to 5 minutes."""
+    minutes = int(round(n / wpm / 5.0)) * 5
+    if minutes < 60:
+        return "< 1 hr"
+    hours, mins = divmod(minutes, 60)
+    unit = "hr" if hours == 1 else "hrs"
+    return f"~{hours} {unit}" + (f" {mins} min" if mins else "")
+
+
+def _end_sentence(s):
+    s = s.strip()
+    return s if s.endswith((".", "!", "?")) else s + "."
+
+
+def citation_text(b, page_url):
+    """Plain citation: Author. Title. Original Year. Recovered Pages edition, Year. URL"""
+    edition_year = str(b.get("dateAdded") or "")[:4]
+    return (
+        f'{_end_sentence(b["author"])} {_end_sentence(b["title"])} {_end_sentence(str(b["year"]))}'
+        f' Recovered Pages edition, {edition_year}. {page_url}'
+    )
+
+
+def bibtex_escape(s):
+    return (str(s).replace("\\", "\\textbackslash{}").replace("&", "\\&").replace("%", "\\%")
+            .replace("$", "\\$").replace("#", "\\#").replace("_", "\\_"))
+
+
+def bibtex_text(b, page_url):
+    title = str(b["title"]).strip()
+    if "{" in title or "}" in title:
+        title_field = bibtex_escape(title)
+    else:
+        # Extra braces keep the title's capitalization.
+        title_field = "{" + bibtex_escape(title) + "}"
+    return (
+        f'@book{{recoveredpages_{b["slug"]},\n'
+        f'  author    = {{{bibtex_escape(b["author"].strip())}}},\n'
+        f'  title     = {{{title_field}}},\n'
+        f'  year      = {{{bibtex_escape(str(b["year"]).strip())}}},\n'
+        f'  publisher = {{Recovered Pages}},\n'
+        f'  url       = {{{page_url}}}\n'
+        f'}}'
+    )
+
+
 def build_book_page(b, data, series_groups):
     site = data["site"]
     coll_map = {c["slug"]: c["name"] for c in data["collections"]}
@@ -1031,6 +1092,14 @@ def build_book_page(b, data, series_groups):
     ]
     if b.get("length"):
         meta_rows.append(f'        <dt>Length</dt><dd>{esc(b["length"])}</dd>')
+    words = b.get("words")
+    if isinstance(words, int) and not isinstance(words, bool) and words > 0:
+        meta_rows.append(
+            f'        <dt>Reading</dt><dd class="reading-stat">{esc(format_words(words))} words'
+            f' <span class="reading-sep" aria-hidden="true">&middot;</span> '
+            f'{esc(format_reading_time(words))} reading'
+            f'<span class="visually-hidden"> at about {WORDS_PER_MINUTE} words per minute</span></dd>'
+        )
     if b.get("collections"):
         coll_links = [
             f'<a href="../index.html?collection={esc(cs)}">{esc(coll_map[cs])}</a>'
@@ -1203,7 +1272,21 @@ def build_book_page(b, data, series_groups):
 {chr(10).join(dl_links)}
         <button class="btn btn-share" type="button" data-share data-share-title="{esc(title)}" data-share-author="{esc(author)}" data-share-url="{esc(page_url)}" hidden>{SHARE_ICON_SVG}<span class="share-label">Share</span><span class="visually-hidden"> {esc(title)}</span></button>
         <span class="share-status" role="status" aria-live="polite"></span>
-      </div>{audio_html}{series_html}
+      </div>
+      <details class="cite-box">
+        <summary class="cite-summary">Cite this book</summary>
+        <div class="cite-body">
+          <p class="cite-label" id="cite-plain-label-{esc(slug)}">Citation</p>
+          <p class="cite-text" id="cite-plain-{esc(slug)}">{esc(citation_text(b, page_url))}</p>
+          <p class="cite-label" id="cite-bibtex-label-{esc(slug)}">BibTeX</p>
+          <pre class="cite-bibtex" id="cite-bibtex-{esc(slug)}"><code>{esc(bibtex_text(b, page_url))}</code></pre>
+          <div class="cite-actions">
+            <button class="btn btn-cite" type="button" data-copy-target="cite-plain-{esc(slug)}" data-copy-name="citation" hidden>Copy citation</button>
+            <button class="btn btn-cite" type="button" data-copy-target="cite-bibtex-{esc(slug)}" data-copy-name="BibTeX" hidden>Copy BibTeX</button>
+            <span class="cite-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </details>{audio_html}{series_html}
       <p class="detail-feedback"><a href="../index.html?book={esc(slug)}#feedback">Report a typo or send feedback</a></p>
       <div class="prose">
         {b['proseHtml']}
@@ -1378,6 +1461,64 @@ def build_about(data):
 {render_footer("")}
   <script src="js/site.js" defer></script>
   <script src="js/prototype.js" defer></script>
+</body>
+</html>
+"""
+
+
+def build_404(data):
+    site = data["site"]
+    total = len(data["books"])
+    # GitHub Pages serves /404.html for any missing path, at any folder depth, so every
+    # link and asset on this page uses a root-absolute path.
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+{head_theme_and_icons("/")}
+  <meta name="description" content="Page not found. Browse the {total} free books in the Recovered Pages library.">
+  <meta name="robots" content="noindex">
+  <title>Page not found — {esc(site['name'])}</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/prototype.css">
+  <link rel="stylesheet" href="/css/prototype-b.css">
+  <link rel="stylesheet" href="/css/dark.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">A free library</p>
+      {brand_lockup('<p class="site-title"><a href="/index.html" style="color:inherit;text-decoration:none;">Recovered Pages</a></p>')}
+      <div class="ornament" aria-hidden="true">{FLEURON_SVG}</div>
+      <p class="mission">{esc(site['tagline'])}</p>
+      <nav class="site-nav" aria-label="Site">
+        <a href="/index.html">Library</a>
+        <a href="/about.html">About</a>
+        <a href="/index.html#updates">Email updates</a>
+        {THEME_TOGGLE}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" class="about-page not-found-page wrap">
+    <p class="not-found-code" aria-hidden="true">404</p>
+    <h1>Page not found</h1>
+    <div class="prose">
+      <p>Sorry, there is no page at this address. It may have moved, or the link may be mistyped. The library’s {total} books are all free to download as PDF and EPUB.</p>
+    </div>
+    <div class="not-found-actions">
+      <a class="btn btn-pdf" href="/">Back to the catalog</a>
+      <a class="btn btn-secondary" href="/index.html?focus=search">Search the library</a>
+    </div>
+  </main>
+
+{render_donate(site['kofiUrl'])}
+
+{render_footer("/")}
+  <script src="/js/site.js" defer></script>
+  <script src="/js/prototype.js" defer></script>
 </body>
 </html>
 """
@@ -1764,6 +1905,10 @@ def main(argv=None):
     with open(os.path.join(ROOT, "about.html"), "w", encoding="utf-8") as f:
         f.write(build_about(data))
 
+    # Write 404.html
+    with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
+        f.write(build_404(data))
+
     # Write sitemap.xml, feed.xml, opds.xml
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(build_sitemap(data))
@@ -1787,7 +1932,7 @@ def main(argv=None):
     print(
         f"Built site from data/books.json: {len(data['books'])} books, "
         f"{len(series_groups)} multi-volume sets ({sum(len(v) for v in series_groups.values())} vols), "
-        f"index.html, about.html, sitemap.xml, feed.xml, opds.xml. "
+        f"index.html, about.html, 404.html, sitemap.xml, feed.xml, opds.xml. "
         f"Start here: {len(READING_PATHS)} reading paths, all slugs verified."
     )
     print(

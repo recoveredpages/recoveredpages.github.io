@@ -245,3 +245,16 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(20, 15, 10, 0.45);
 }
 :root[data-theme="dark"] .path-audio { box-shadow: none; }
+
+/* Site polish: reading time, citation / BibTeX copy, 404 page (dark mode) */
+:root[data-theme="dark"] .reading-stat { color: var(--ink-soft); }
+:root[data-theme="dark"] .cite-summary { color: var(--burgundy); }
+:root[data-theme="dark"] .cite-body { background: var(--paper-card); border-color: var(--rule); }
+:root[data-theme="dark"] .cite-bibtex { border-color: var(--rule); }
+:root[data-theme="dark"] .btn-cite { color: var(--burgundy); border-color: var(--burgundy); }
+:root[data-theme="dark"] .btn-cite:hover,
+:root[data-theme="dark"] .btn-cite:focus-visible { background: var(--btn-fill); border-color: var(--btn-fill); color: var(--btn-text); }
+:root[data-theme="dark"] .btn-cite.is-copied { color: var(--olive); border-color: var(--olive); background: transparent; }
+:root[data-theme="dark"] .not-found-actions .btn-secondary { color: var(--burgundy); border-color: var(--burgundy); background: transparent; }
+:root[data-theme="dark"] .not-found-actions .btn-secondary:hover,
+:root[data-theme="dark"] .not-found-actions .btn-secondary:focus-visible { background: var(--btn-fill); border-color: var(--btn-fill); color: var(--btn-text); }

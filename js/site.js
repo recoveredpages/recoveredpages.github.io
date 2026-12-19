@@ -253,3 +253,68 @@
   });
 })();
 
+
+/* Copy citation / BibTeX on book pages. Buttons appear only when scripting is on;
+   without it the citation and BibTeX text can still be selected and copied by hand. */
+(function () {
+  var buttons = document.querySelectorAll("button[data-copy-target]");
+  if (!buttons.length) return;
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  Array.prototype.forEach.call(buttons, function (btn) {
+    var target = document.getElementById(btn.getAttribute("data-copy-target"));
+    if (!target) return;
+    var original = btn.textContent;
+    var name = btn.getAttribute("data-copy-name") || "text";
+    var box = btn.closest ? btn.closest(".cite-box") : null;
+    var status = box ? box.querySelector(".cite-status") : null;
+    var timer = null;
+    btn.hidden = false;
+
+    function feedback(ok) {
+      btn.textContent = ok ? "Copied!" : original;
+      btn.classList.toggle("is-copied", ok);
+      if (status) {
+        status.textContent = "";
+        window.setTimeout(function () {
+          status.textContent = ok ? name.charAt(0).toUpperCase() + name.slice(1) + " copied" : "Could not copy. Select the text and copy it by hand.";
+        }, 50);
+      }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        btn.textContent = original;
+        btn.classList.remove("is-copied");
+        if (status) status.textContent = "";
+      }, ok ? 2000 : 6000);
+    }
+
+    btn.addEventListener("click", function () {
+      var text = (target.textContent || "").replace(/\s+$/, "");
+      copyText(text).then(feedback, function () { feedback(false); });
+    });
+  });
+})();
