@@ -475,8 +475,8 @@
       ],
       "year": "1826",
       "published": "1826",
-      "length": "223 pages",
-      "words": 88892,
+      "length": "220 pages",
+      "words": 89477,
       "dateAdded": "2026-11-28",
       "metaDescription": "Summary of Practical and Internal Evidence against Catholicism by Joseph Blanco White (1826): overview and chapter-by-chapter summary. Free PDF and EPUB from Recovered Pages.",
       "cardDescriptionHtml": "Letters by the former Spanish priest Joseph Blanco White setting out his case against the Roman Catholic system, with his notes and appendices. Annotated edition of the 1826 second edition (John Murray), with translations of foreign passages.",
@@ -1466,8 +1466,8 @@
       ],
       "year": "1870",
       "published": "1870",
-      "length": "495 pages",
-      "words": 220038,
+      "length": "502 pages",
+      "words": 220266,
       "dateAdded": "2026-11-28",
       "metaDescription": "Summary of A Manual of Church History by Henry E. F. Guericke (1870): overview and chapter-by-chapter summary. Free PDF and EPUB from Recovered Pages.",
       "cardDescriptionHtml": "Volumes I and II complete: ancient church history and mediaeval (Romano-Germanic) church history, translated from the German by William G. T. Shedd. Annotated edition of the 1870 Andover printing.",
@@ -1486,12 +1486,12 @@
       "pdf": {
         "url": "https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Guericke-Manual-of-Church-History.pdf",
         "filename": "Guericke-Manual-of-Church-History.pdf",
-        "size": "5.3 MB"
+        "size": "6.5 MB"
       },
       "epub": {
         "url": "https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Guericke-Manual-of-Church-History.epub",
         "filename": "Guericke-Manual-of-Church-History.epub",
-        "size": "1.7 MB"
+        "size": "1.9 MB"
       },
       "cover": {
         "path": "images/covers/guericke.jpg",
