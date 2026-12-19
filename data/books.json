@@ -736,7 +736,12 @@
         "images/previews/chapman-1.jpg",
         "images/previews/chapman-2.jpg"
       ],
-      "audio": null,
+      "audio": {
+        "zipUrl": "https://github.com/recoveredpages/recoveredpages.github.io/releases/download/audiobooks-v1/Chapman-A-History-of-Spain-Audiobook.zip",
+        "zipSize": "503.9 MB",
+        "description": "Free audiobook, 43 tracks, 18 hr 43 min. In Pocket Casts, Apple Podcasts or another podcast app, choose the option to add or follow a show by URL and paste this feed address:",
+        "feedUrl": "https://recoveredpages.github.io/audiobooks/chapman/feed.xml"
+      },
       "series": null,
       "proseHtml": "<p class=\"edition-note\">Complete in one volume, with the two maps, the Bibliographical Notes and the Index. First edition, New York: The Macmillan Company, 1918.</p>\n<blockquote class=\"book-excerpt\">\n<p class=\"book-excerpt-label\">Excerpt</p>\n<p>The present work is an attempt to give in one volume the main features of Spanish history from the standpoint of America. It should serve almost equally well for residents of both the English-speaking and the Spanish American countries, since the underlying idea has been that Americans generally are concerned with the growth of that Spanish civilization which was transmitted to the new world. One of the chief factors in American life today is that of the relations between Anglo-Saxon and Hispanic America. They are becoming increasingly important. The southern republics themselves are forging ahead; on the other hand many of them are still dangerously weak, leaving possible openings for the not unwilling old world powers; and some of the richest prospective markets of the globe are in those as yet scantily developed lands.</p>\n</blockquote>\n<h2 class=\"summary-heading\">Overview</h2>\n<p class=\"lede\">Charles E. Chapman’s one-volume history of Spain from the standpoint of America, founded on Rafael Altamira’s <span lang=\"es\">Historia de España y de la civilización española</span> and introduced by Altamira. Forty chapters run from the influence of geography and the early peoples through Roman, Visigothic and Moslem Spain, the Catholic Kings, the Golden Age and the Bourbons to the years 1898–1917. This edition keeps the author’s side-notes, the two maps, the bibliographical notes and the index.</p>"
     },
