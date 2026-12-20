@@ -75,8 +75,12 @@ def logo_svg(cls="brand-mark"):
     )
 
 
-def brand_lockup(title_html):
-    return f'<div class="brand-lockup">{logo_svg()}{title_html}</div>'
+def brand_lockup(title_html, href="index.html"):
+    return (
+        f'<div class="brand-lockup">'
+        f'<a class="brand-mark-link" href="{esc(href)}" aria-label="Recovered Pages — Home">{logo_svg()}</a>'
+        f'{title_html}</div>'
+    )
 
 
 THEME_INIT_SCRIPT = """  <script>
@@ -432,7 +436,7 @@ def build_index(data):
   <header class="site-header">
     <div class="wrap">
       <p class="eyebrow">A free library</p>
-      {brand_lockup('<h1 class="site-title">Recovered Pages</h1>')}
+      {brand_lockup('<h1 class="site-title"><a href="index.html" style="color:inherit;text-decoration:none;">Recovered Pages</a></h1>', href="index.html")}
       <div class="ornament" aria-hidden="true">{FLEURON_SVG}</div>
       <p class="mission">{esc(site['tagline'])}</p>
       <nav class="site-nav" aria-label="Site">
@@ -1339,7 +1343,7 @@ def build_book_page(b, data, series_groups, toc=None):
   <header class="site-header detail-header">
     <div class="wrap">
       <p class="eyebrow">A free library</p>
-      {brand_lockup('<p class="site-title" style="font-size:clamp(1.2rem,3vw,1.6rem);letter-spacing:0.14em;"><a href="../index.html" style="color:inherit;text-decoration:none;">Recovered Pages</a></p>')}
+      {brand_lockup('<p class="site-title" style="font-size:clamp(1.2rem,3vw,1.6rem);letter-spacing:0.14em;"><a href="../index.html" style="color:inherit;text-decoration:none;">Recovered Pages</a></p>', href="../index.html")}
       <div class="ornament" aria-hidden="true">{FLEURON_SVG}</div>
       <nav class="site-nav" aria-label="Site">
         <a href="../index.html">Library</a>
@@ -1488,7 +1492,7 @@ def build_about(data):
   <header class="site-header">
     <div class="wrap">
       <p class="eyebrow">A free library</p>
-      {brand_lockup('<p class="site-title"><a href="index.html" style="color:inherit;text-decoration:none;">Recovered Pages</a></p>')}
+      {brand_lockup('<p class="site-title"><a href="index.html" style="color:inherit;text-decoration:none;">Recovered Pages</a></p>', href="index.html")}
       <div class="ornament" aria-hidden="true">{FLEURON_SVG}</div>
       <p class="mission">{esc(site['tagline'])}</p>
       <nav class="site-nav" aria-label="Site">
@@ -1588,7 +1592,7 @@ def build_404(data):
   <header class="site-header">
     <div class="wrap">
       <p class="eyebrow">A free library</p>
-      {brand_lockup('<p class="site-title"><a href="/index.html" style="color:inherit;text-decoration:none;">Recovered Pages</a></p>')}
+      {brand_lockup('<p class="site-title"><a href="/index.html" style="color:inherit;text-decoration:none;">Recovered Pages</a></p>', href="/index.html")}
       <div class="ornament" aria-hidden="true">{FLEURON_SVG}</div>
       <p class="mission">{esc(site['tagline'])}</p>
       <nav class="site-nav" aria-label="Site">
