@@ -258,3 +258,12 @@
 :root[data-theme="dark"] .not-found-actions .btn-secondary { color: var(--burgundy); border-color: var(--burgundy); background: transparent; }
 :root[data-theme="dark"] .not-found-actions .btn-secondary:hover,
 :root[data-theme="dark"] .not-found-actions .btn-secondary:focus-visible { background: var(--btn-fill); border-color: var(--btn-fill); color: var(--btn-text); }
+
+/* Book pages: author links, topic links, table of contents (dark mode) */
+:root[data-theme="dark"] .detail-author a.author-link:hover,
+:root[data-theme="dark"] .detail-author a.author-link:focus-visible { color: var(--burgundy); }
+:root[data-theme="dark"] .topic-pill { color: var(--ink-soft); border-color: var(--rule-strong, var(--rule)); }
+:root[data-theme="dark"] .topic-pill:hover,
+:root[data-theme="dark"] .topic-pill:focus-visible { color: var(--burgundy); border-color: var(--burgundy); }
+:root[data-theme="dark"] .book-toc-summary { color: var(--burgundy); }
+:root[data-theme="dark"] .book-toc nav { border-color: var(--rule); background: var(--paper-card); }

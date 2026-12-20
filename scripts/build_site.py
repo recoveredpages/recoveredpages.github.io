@@ -27,10 +27,12 @@ import os
 import re
 from collections import defaultdict
 from datetime import datetime, timezone
+from urllib.parse import quote_plus
 from xml.sax.saxutils import escape as xml_escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_PATH = os.path.join(ROOT, "data", "books.json")
+TOC_PATH = os.path.join(ROOT, "data", "toc.json")
 
 FLEURON_SVG = (
     '<svg class="fleuron" viewBox="0 0 40 18" width="32" height="14" aria-hidden="true">'
@@ -1041,7 +1043,100 @@ def bibtex_text(b, page_url):
     )
 
 
-def build_book_page(b, data, series_groups):
+def library_search_href(query):
+    """Link to the library pre-filtered by its search box (?q= is read on load)."""
+    return f"../index.html?q={esc(quote_plus(query))}"
+
+
+def author_links_html(author):
+    """Author line with each author linked to a library search for that author.
+
+    Strings that split_authors() splits on ' and ' get one link per author, and so do
+    ', with ' and ', completed by ' credits. Trailing role/degree suffixes such as
+    ', editor' or ', D.D.' stay in the link text; the query drops them so the search
+    finds every book by that author.
+    """
+    split = split_authors(author)
+    names = [p["name"] for p in split] if isinstance(split, list) else [author]
+
+    def query_for(name):
+        return re.sub(
+            r",\s+(editor|translator|compiler|D\.D\.|LL\.D\.|Ph\.D\.|Esq\.|Q\.C\.)(?=,|$)",
+            "", name,
+        ).strip().rstrip(",")
+
+    def link(name):
+        return (
+            f'<a class="author-link" href="{library_search_href(query_for(name))}">{esc(name)}'
+            f'<span class="visually-hidden"> (see all books by this author)</span></a>'
+        )
+
+    if len(names) > 1:
+        return " and ".join(link(n) for n in names)
+    for joiner in (", completed by ", ", with "):
+        if joiner in author:
+            first, second = author.split(joiner, 1)
+            return link(first.strip()) + joiner + link(second.strip())
+    return link(author)
+
+
+def topic_list(b):
+    topics = b.get("topics") or ""
+    if isinstance(topics, str):
+        topics = topics.split(";")
+    return [t.strip() for t in topics if t and t.strip()]
+
+
+def topics_html(b):
+    topics = topic_list(b)
+    if not topics:
+        return ""
+    items = "\n".join(
+        f'          <li><a class="topic-pill" href="{library_search_href(t)}">{esc(t)}</a></li>'
+        for t in topics
+    )
+    slug = esc(b["slug"])
+    return (
+        f'\n      <nav class="book-topics" aria-labelledby="topics-heading-{slug}">\n'
+        f'        <h2 class="book-topics-label" id="topics-heading-{slug}">Topics</h2>\n'
+        f'        <ul class="topic-pills">\n{items}\n        </ul>\n'
+        f'      </nav>'
+    )
+
+
+def toc_html(b, toc):
+    """Collapsed <details> listing the book's contents from data/toc.json."""
+    items = toc.get(b["slug"]) or []
+    if not items:
+        return ""
+    n = sum(1 + len(i.get("children") or []) for i in items)
+    count = f"{n} entries" if n != 1 else "1 entry"
+    rows = []
+    for i in items:
+        kids = i.get("children") or []
+        if kids:
+            sub = "\n".join(f"              <li>{esc(c)}</li>" for c in kids)
+            rows.append(
+                f'          <li class="book-toc-group">{esc(i["label"])}\n'
+                f'            <ul class="book-toc-sub">\n{sub}\n            </ul>\n'
+                f'          </li>'
+            )
+        else:
+            rows.append(f'          <li>{esc(i["label"])}</li>')
+    nested = " book-toc-nested" if any(i.get("children") for i in items) else ""
+    return (
+        f'\n      <details class="book-toc{nested}">\n'
+        f'        <summary class="book-toc-summary">Table of contents '
+        f'<span class="book-toc-count">({count})</span></summary>\n'
+        f'        <nav aria-label="Table of contents of {esc(b["title"])}">\n'
+        f'        <ul class="book-toc-list">\n'
+        + "\n".join(rows)
+        + '\n        </ul>\n        </nav>\n'
+        f'      </details>'
+    )
+
+
+def build_book_page(b, data, series_groups, toc=None):
     site = data["site"]
     coll_map = {c["slug"]: c["name"] for c in data["collections"]}
     slug = b["slug"]
@@ -1087,7 +1182,8 @@ def build_book_page(b, data, series_groups):
 
     # Meta-table rows
     meta_rows = [
-        f'        <dt>Category</dt><dd>{esc(b["categoryLabel"])}</dd>',
+        f'        <dt>Category</dt><dd><a href="../index.html?category={esc(b["category"])}">'
+        f'{esc(b["categoryLabel"])}</a></dd>',
         f'        <dt>Published</dt><dd>{esc(b["published"])}</dd>',
     ]
     if b.get("length"):
@@ -1264,10 +1360,10 @@ def build_book_page(b, data, series_groups):
     </div>
     <div class="detail-main">
       <h1 class="detail-title">{esc(title)}</h1>
-      <p class="detail-author">{esc(author)}</p>
+      <p class="detail-author">{author_links_html(author)}</p>
       <dl class="meta-table">
 {chr(10).join(meta_rows)}
-      </dl>
+      </dl>{topics_html(b)}
       <div class="detail-downloads">
 {chr(10).join(dl_links)}
         <button class="btn btn-share" type="button" data-share data-share-title="{esc(title)}" data-share-author="{esc(author)}" data-share-url="{esc(page_url)}" hidden>{SHARE_ICON_SVG}<span class="share-label">Share</span><span class="visually-hidden"> {esc(title)}</span></button>
@@ -1286,7 +1382,7 @@ def build_book_page(b, data, series_groups):
             <span class="cite-status" role="status" aria-live="polite"></span>
           </div>
         </div>
-      </details>{audio_html}{series_html}
+      </details>{toc_html(b, toc or {})}{audio_html}{series_html}
       <p class="detail-feedback"><a href="../index.html?book={esc(slug)}#feedback">Report a typo or send feedback</a></p>
       <div class="prose">
         {b['proseHtml']}
@@ -1878,6 +1974,10 @@ def main(argv=None):
 
     with open(DATA_PATH, encoding="utf-8") as f:
         data = json.load(f)
+    toc = {}
+    if os.path.exists(TOC_PATH):
+        with open(TOC_PATH, encoding="utf-8") as f:
+            toc = json.load(f)
 
     # Group multi-volume sets
     series_groups = defaultdict(list)
@@ -1899,7 +1999,7 @@ def main(argv=None):
     os.makedirs(books_dir, exist_ok=True)
     for b in data["books"]:
         with open(os.path.join(books_dir, f"{b['slug']}.html"), "w", encoding="utf-8") as f:
-            f.write(build_book_page(b, data, series_groups))
+            f.write(build_book_page(b, data, series_groups, toc))
 
     # Write about.html
     with open(os.path.join(ROOT, "about.html"), "w", encoding="utf-8") as f:
