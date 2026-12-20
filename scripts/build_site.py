@@ -765,9 +765,11 @@ def build_index(data):
       }});
 
       var recentSection = document.getElementById("recently-added");
+      var startHereSection = document.getElementById("start-here");
       function updateRecent() {{
-        if (!recentSection) return;
-        recentSection.hidden = !!(searchWords.length || activeFilter !== "all" || activeCollection);
+        var filtering = !!(searchWords.length || activeFilter !== "all" || activeCollection);
+        if (recentSection) recentSection.hidden = filtering;
+        if (startHereSection) startHereSection.hidden = filtering;
       }}
 
       var emptyState = document.getElementById("empty-state");

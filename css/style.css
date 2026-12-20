@@ -1610,6 +1610,7 @@ blockquote.book-excerpt { margin: 1.2rem 0 1.4rem; }
 .share-status.is-error { color: var(--burgundy); }
 
 /* === COS-41: "Start here" reading paths on the homepage === */
+.start-here[hidden] { display: none; }
 .start-here { margin: 0.4rem auto 1.6rem; }
 .start-here-box {
   border: 1px solid var(--rule);
