@@ -3,10 +3,64 @@
   <id>https://recoveredpages.github.io/feed.xml</id>
   <title>Recovered Pages</title>
   <subtitle>Classic public-domain books, recovered and freshly typeset, free forever</subtitle>
-  <updated>2026-12-18T00:00:00Z</updated>
+  <updated>2026-12-23T00:00:00Z</updated>
   <link rel="self" type="application/atom+xml" href="https://recoveredpages.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://recoveredpages.github.io/"/>
   <author><name>Recovered Pages</name></author>
+  <entry>
+    <id>https://recoveredpages.github.io/books/tisdall.html</id>
+    <title>The Original Sources of the Qur’ân — W. St. Clair Tisdall</title>
+    <author><name>W. St. Clair Tisdall</name></author>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://recoveredpages.github.io/books/tisdall.html"/>
+    <category term="theology" label="Theology"/>
+    <summary>W. St. Clair Tisdall traces the narratives, teachings and practices of the Qur’ân and the Islamic Traditions to earlier Arabian, Jewish, Christian, Zoroastrian and other sources, quoting the ancient texts in his own translations.</summary>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/pfander.html</id>
+    <title>The Mizânu’l Haqq (‘Balance of Truth’) — C. G. Pfander</title>
+    <author><name>C. G. Pfander</name></author>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://recoveredpages.github.io/books/pfander.html"/>
+    <category term="theology" label="Theology"/>
+    <summary>Pfander’s classic Christian apologetic addressed to Muslims, first written in Persian in 1835 and here in the 1910 English revision by W. St. Clair Tisdall. It defends the integrity of the Bible, sets out the main Christian doctrines, and examines the claims made for the Qur’ân and for Muhammad.</summary>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/bernal4.html</id>
+    <title>The True History of the Conquest of New Spain, Vol. IV — Bernal Díaz del Castillo</title>
+    <author><name>Bernal Díaz del Castillo</name></author>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://recoveredpages.github.io/books/bernal4.html"/>
+    <category term="history" label="History"/>
+    <summary>Volume IV of Bernal Díaz’s eyewitness chronicle follows Cortés back to the Valley of Mexico: the return to Texcoco, the expeditions around the lakes, the building of the launches, the siege and fall of Mexico in 1521, and the campaigns and settlement of New Spain that followed, down to Cortés’s departure for Honduras.</summary>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/bernal5.html</id>
+    <title>The True History of the Conquest of New Spain, Vol. V — Bernal Díaz del Castillo</title>
+    <author><name>Bernal Díaz del Castillo</name></author>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://recoveredpages.github.io/books/bernal5.html"/>
+    <category term="history" label="History"/>
+    <summary>The final volume of Bernal Díaz’s eyewitness chronicle follows Cortés on the expedition to Honduras, his return to Mexico and voyage to Spain, and the rule of the Audiencia. It closes with Bernal Díaz’s record of the conquistadores, his reflections on the conquest, the appendices and Cortés’s Fifth Letter to the Emperor Charles V.</summary>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/jessup1.html</id>
+    <title>Fifty-Three Years in Syria, Vol. I — Henry Harris Jessup</title>
+    <author><name>Henry Harris Jessup</name></author>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://recoveredpages.github.io/books/jessup1.html"/>
+    <category term="church-history" label="Church History"/>
+    <summary>The first volume of the memoirs of Henry Harris Jessup, an American Presbyterian missionary in Syria from 1856. It follows his preparation and arrival, the early history of the Syria Mission, the translation of the Arabic Bible, the founding of a native evangelical church, mission schools, the massacres of 1860 and the founding of the Syrian Protestant College.</summary>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/jessup2.html</id>
+    <title>Fifty-Three Years in Syria, Vol. II — Henry Harris Jessup</title>
+    <author><name>Henry Harris Jessup</name></author>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://recoveredpages.github.io/books/jessup2.html"/>
+    <category term="church-history" label="Church History"/>
+    <summary>The second volume of Henry Harris Jessup’s memoirs of the American Presbyterian mission in Syria, covering the years from 1873 to 1909: notable visitors and converts, a cholera year, mission schools, the turn of the century, his later furlough and jubilee years. Appendices list the missionaries, schools, medical work and statistics of the mission, and the volume includes the index to both volumes.</summary>
+  </entry>
   <entry>
     <id>https://recoveredpages.github.io/books/gayer.html</id>
     <title>Papal Infallibility and Supremacy tried by Ecclesiastical History, Scripture, and Reason — Arthur Edward Gayer, Esq., Q.C., LL.D.</title>
@@ -590,7 +644,7 @@
     <updated>2026-11-28T00:00:00Z</updated>
     <link rel="alternate" type="text/html" href="https://recoveredpages.github.io/books/murray.html"/>
     <category term="theology" label="Theology"/>
-    <summary>Letters to the Roman Catholic Bishop of New York, newly typeset from the 1855 Harper &amp;amp; Brothers edition.</summary>
+    <summary>Letters to the Roman Catholic Bishop of New York, newly typeset from the 1855 Harper &amp;amp; Brothers edition. This edition also appends Kirwan’s c. 1850 tract The Difference between Popery and Protestantism, in a Letter to an Inquiring Friend.</summary>
   </entry>
   <entry>
     <id>https://recoveredpages.github.io/books/platina1.html</id>
