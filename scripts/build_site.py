@@ -4,11 +4,13 @@ Deterministic static site generator for Recovered Pages.
 Reads data/books.json and generates:
   - index.html
   - books/<slug>.html (all books)
+  - search.html (full-text search of every book)
   - about.html
   - 404.html
   - sitemap.xml
   - feed.xml (Atom 1.0)
   - opds.xml (OPDS 1.2 acquisition catalog)
+  - pagefind/ (full-text search index, rebuilt from the books' EPUBs when they are available)
   - images/og/<slug>.jpg (1200x630 link-preview cards; missing ones are generated,
     all are regenerated with --og)
 
@@ -25,6 +27,7 @@ import html
 import json
 import os
 import re
+import sys
 from collections import defaultdict
 from datetime import datetime, timezone
 from urllib.parse import quote_plus
@@ -180,6 +183,7 @@ def render_footer(prefix=""):
       <p>Recovered Pages</p>
       <nav class="footer-nav" aria-label="Footer">
         <a href="{prefix}index.html">Library</a>
+        <a href="{prefix}search.html">Search</a>
         <a href="{prefix}about.html">About</a>
         <a href="{prefix}index.html#feedback">Feedback</a>
         <a href="{prefix}feed.xml">RSS</a>
@@ -441,6 +445,7 @@ def build_index(data):
       <p class="mission">{esc(site['tagline'])}</p>
       <nav class="site-nav" aria-label="Site">
         <a href="index.html" class="is-current" aria-current="page">Library</a>
+        <a href="search.html">Search</a>
         <a href="about.html">About</a>
         <a href="#updates">Email updates</a>
         {THEME_TOGGLE}
@@ -1347,6 +1352,7 @@ def build_book_page(b, data, series_groups, toc=None):
       <div class="ornament" aria-hidden="true">{FLEURON_SVG}</div>
       <nav class="site-nav" aria-label="Site">
         <a href="../index.html">Library</a>
+        <a href="../search.html">Search</a>
         <a href="../about.html">About</a>
         <a href="../index.html#updates">Email updates</a>
         {THEME_TOGGLE}
@@ -1497,6 +1503,7 @@ def build_about(data):
       <p class="mission">{esc(site['tagline'])}</p>
       <nav class="site-nav" aria-label="Site">
         <a href="index.html">Library</a>
+        <a href="search.html">Search</a>
         <a href="about.html" class="is-current" aria-current="page">About</a>
         <a href="#updates">Email updates</a>
         {THEME_TOGGLE}
@@ -1597,6 +1604,7 @@ def build_404(data):
       <p class="mission">{esc(site['tagline'])}</p>
       <nav class="site-nav" aria-label="Site">
         <a href="/index.html">Library</a>
+        <a href="/search.html">Search</a>
         <a href="/about.html">About</a>
         <a href="/index.html#updates">Email updates</a>
         {THEME_TOGGLE}
@@ -1626,9 +1634,91 @@ def build_404(data):
 """
 
 
+def build_search(data):
+    site = data["site"]
+    total = len(data["books"])
+    desc = f"Search the full text of all {total} books on Recovered Pages for a word or phrase."
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+{head_theme_and_icons("")}
+  <meta name="description" content="{esc(desc)}">
+  <link rel="canonical" href="{site['url']}/search.html">
+{feed_links_head(site['url'])}
+  <meta property="og:title" content="Search the books — Recovered Pages">
+  <meta property="og:description" content="{esc(desc)}">
+  <meta property="og:image" content="{site['url']}/images/og-image.jpg">
+  <meta property="og:url" content="{site['url']}/search.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Recovered Pages">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Search the books — Recovered Pages">
+  <meta name="twitter:description" content="{esc(desc)}">
+  <meta name="twitter:image" content="{site['url']}/images/og-image.jpg">
+  <title>Search the books — Recovered Pages</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/prototype.css">
+  <link rel="stylesheet" href="css/prototype-b.css">
+  <link rel="stylesheet" href="css/dark.css">
+</head>
+<body class="search-body">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">A free library</p>
+      {brand_lockup('<p class="site-title"><a href="index.html" style="color:inherit;text-decoration:none;">Recovered Pages</a></p>', href="index.html")}
+      <div class="ornament" aria-hidden="true">{FLEURON_SVG}</div>
+      <p class="mission">{esc(site['tagline'])}</p>
+      <nav class="site-nav" aria-label="Site">
+        <a href="index.html">Library</a>
+        <a href="search.html" class="is-current" aria-current="page">Search</a>
+        <a href="about.html">About</a>
+        <a href="index.html#updates">Email updates</a>
+        {THEME_TOGGLE}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" class="search-page wrap">
+    <h1>Search the books</h1>
+    <p class="search-lede">Search the full text of all {total} books. A single word finds every book that contains it. Two or more words are matched as an exact phrase, so <span class="search-example">Council of Trent</span> finds that phrase and not merely the separate words. To look up a title, author, or topic instead, use the <a href="index.html">library catalog</a>.</p>
+
+    <form class="fulltext-search" role="search" id="fulltext-search" action="search.html" method="get">
+      <label for="fulltext-q">Search inside the books</label>
+      <div class="fulltext-search-row">
+        <input type="search" id="fulltext-q" name="q" autocomplete="off" spellcheck="false" placeholder="Council of Trent" aria-describedby="fulltext-hint">
+        <button class="btn btn-pdf fulltext-submit" type="submit">Search</button>
+      </div>
+      <p class="search-hint" id="fulltext-hint">Press <kbd>/</kbd> to reach this box. Put quotation marks around a phrase if you prefer.</p>
+    </form>
+
+    <p class="search-status" id="search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p class="search-note" id="search-note" hidden></p>
+    <ol class="search-results" id="search-results" aria-label="Search results"></ol>
+    <p class="search-more" id="search-more" hidden>
+      <button type="button" class="btn btn-secondary" id="search-more-btn">Show more books</button>
+    </p>
+    <noscript>
+      <p>Full-text search needs JavaScript. You can still <a href="index.html">browse the library</a> and search it by title, author, or topic.</p>
+    </noscript>
+  </main>
+
+{render_donate(site['kofiUrl'])}
+
+{render_footer("")}
+  <script src="js/site.js" defer></script>
+  <script src="js/prototype.js" defer></script>
+  <script src="js/search.js" defer></script>
+</body>
+</html>
+"""
+
+
 def build_sitemap(data):
     site_url = data["site"]["url"]
-    urls = [f"{site_url}/", f"{site_url}/about.html"]
+    urls = [f"{site_url}/", f"{site_url}/search.html", f"{site_url}/about.html"]
     for b in sorted(data["books"], key=lambda x: x["slug"]):
         urls.append(f"{site_url}/books/{b['slug']}.html")
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -1976,6 +2066,11 @@ def main(argv=None):
     ap.add_argument("--og", action="store_true", help="regenerate every link-preview image in images/og/")
     ap.add_argument("--og-slug", action="append", default=[], metavar="SLUG",
                     help="regenerate the link-preview image for one book (repeatable)")
+    ap.add_argument("--search-epubs", metavar="DIR",
+                    help="directory of the books' EPUB files for the full-text search index "
+                         "(default: $RP_EPUB_DIR, ../cos63-epubs, or .epub-cache)")
+    ap.add_argument("--rebuild-search", action="store_true",
+                    help="rebuild the full-text search index even if its sources are unchanged")
     args = ap.parse_args(argv)
 
     with open(DATA_PATH, encoding="utf-8") as f:
@@ -2011,6 +2106,10 @@ def main(argv=None):
     with open(os.path.join(ROOT, "about.html"), "w", encoding="utf-8") as f:
         f.write(build_about(data))
 
+    # Write search.html (full-text search page)
+    with open(os.path.join(ROOT, "search.html"), "w", encoding="utf-8") as f:
+        f.write(build_search(data))
+
     # Write 404.html
     with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
         f.write(build_404(data))
@@ -2022,6 +2121,17 @@ def main(argv=None):
         f.write(build_feed(data))
     with open(os.path.join(ROOT, "opds.xml"), "w", encoding="utf-8") as f:
         f.write(build_opds(data))
+
+    # Full-text search index (pagefind/). Rebuilt only when the EPUB sources are available.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import build_search_index
+    try:
+        search_status = build_search_index.build_search_index(
+            data["books"], epub_dir=args.search_epubs, force=args.rebuild_search
+        )
+    except build_search_index.BuildError as e:
+        print(f"error: {e}", file=sys.stderr)
+        sys.exit(1)
 
     # Link-preview images: always create missing ones; --og / --og-slug force regeneration.
     og_missing, og_missing_changed = build_og_images(data, force=False)
@@ -2038,7 +2148,7 @@ def main(argv=None):
     print(
         f"Built site from data/books.json: {len(data['books'])} books, "
         f"{len(series_groups)} multi-volume sets ({sum(len(v) for v in series_groups.values())} vols), "
-        f"index.html, about.html, 404.html, sitemap.xml, feed.xml, opds.xml. "
+        f"index.html, search.html, about.html, 404.html, sitemap.xml, feed.xml, opds.xml. "
         f"Start here: {len(READING_PATHS)} reading paths, all slugs verified."
     )
     print(
@@ -2046,6 +2156,7 @@ def main(argv=None):
         + (f", {len(og_forced)} regenerated" if (args.og or args.og_slug) else "")
         + "."
     )
+    print(search_status)
 
 
 if __name__ == "__main__":

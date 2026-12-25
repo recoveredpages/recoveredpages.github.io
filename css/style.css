@@ -1996,3 +1996,154 @@ blockquote.book-excerpt { margin: 1.2rem 0 1.4rem; }
   .detail-main > .book-topics { order: 4; margin: -0.6rem 0 1.1rem; }
   .book-toc nav { padding: 0.6rem 0.75rem 0.7rem 0.4rem; }
 }
+
+/* ---------- Full-text search page ---------- */
+.search-page {
+  max-width: 46rem;
+  padding: 0.4rem 0 3rem;
+}
+.search-page h1 {
+  font-family: "Cormorant Garamond", "EB Garamond", serif;
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  line-height: 1.12;
+  margin: 0 0 0.8rem;
+}
+.search-lede {
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin: 0 0 1.4rem;
+}
+.search-example { font-style: italic; color: var(--ink); }
+.fulltext-search label {
+  display: block;
+  font-family: "Cinzel", serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gilt-text);
+  margin-bottom: 0.45rem;
+}
+.fulltext-search-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: stretch;
+}
+.fulltext-search input[type="search"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: "EB Garamond", "Cormorant Garamond", serif;
+  font-size: 1.2rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.45rem 1.05rem;
+  min-height: 48px;
+}
+.fulltext-search input[type="search"]:hover { border-color: var(--burgundy); }
+.fulltext-search input[type="search"]:focus {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 2px;
+}
+.fulltext-submit {
+  flex: 0 0 auto;
+  min-width: 7.5rem;
+  min-height: 48px;
+  font-size: 0.74rem;
+  cursor: pointer;
+  padding: 0.5rem 1.1rem;
+}
+.search-hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.search-hint kbd {
+  font-family: inherit;
+  font-size: 0.85em;
+  border: 1px solid var(--rule);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  padding: 0 0.3em;
+}
+.search-status {
+  min-height: 1.6em;
+  margin: 1.3rem 0 0.4rem;
+  font-family: "Cormorant Garamond", "EB Garamond", serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.search-note { color: var(--ink-soft); }
+.search-results {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+}
+.search-hit { margin: 0; padding: 0; }
+.search-hit-card {
+  padding: 1rem 0 1.1rem;
+  border-top: 1px solid var(--rule);
+}
+.search-hit-title {
+  font-family: "Cormorant Garamond", "EB Garamond", serif;
+  font-weight: 600;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  margin: 0 0 0.15rem;
+}
+.search-hit-title a { color: var(--burgundy); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.search-hit-title a:hover { color: var(--burgundy-hover); }
+.search-hit-meta {
+  margin: 0 0 0.45rem;
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+}
+.search-snippets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.search-snippet p {
+  margin: 0.35rem 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.search-snippet {
+  border-left: 2px solid var(--gilt);
+  padding-left: 0.75rem;
+  margin: 0.45rem 0;
+}
+.search-hit mark {
+  background: #f3e2b3;
+  color: #241c14;
+  padding: 0 0.12em;
+  border-radius: 2px;
+}
+.search-hit-count {
+  margin: 0.35rem 0 0;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--muted);
+}
+.search-more { margin: 1.2rem 0 0; text-align: center; }
+.search-more .btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  min-height: 44px;
+  padding: 0.55rem 1.2rem;
+  cursor: pointer;
+  background: transparent;
+  color: var(--burgundy);
+  border-color: var(--burgundy);
+  font-size: 0.72rem;
+}
+.search-more .btn:hover,
+.search-more .btn:focus-visible { background: var(--burgundy); color: #f8f1e4; }
+@media (max-width: 520px) {
+  .fulltext-search-row { flex-direction: column; }
+  .fulltext-submit { width: 100%; }
+}

@@ -280,3 +280,20 @@
 :root[data-theme="dark"] .topic-pill:focus-visible { color: var(--burgundy); border-color: var(--burgundy); }
 :root[data-theme="dark"] .book-toc-summary { color: var(--burgundy); }
 :root[data-theme="dark"] .book-toc nav { border-color: var(--rule); background: var(--paper-card); }
+
+/* Full-text search page, dark mode */
+:root[data-theme="dark"] .search-hit mark {
+  background: #6a5424;
+  color: #fbf4e4;
+}
+:root[data-theme="dark"] .fulltext-search input[type="search"] {
+  background: var(--paper-card);
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+:root[data-theme="dark"] .search-more .btn:hover,
+:root[data-theme="dark"] .search-more .btn:focus-visible {
+  background: var(--btn-fill);
+  border-color: var(--btn-fill);
+  color: var(--btn-text);
+}

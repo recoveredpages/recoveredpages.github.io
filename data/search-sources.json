@@ -1,0 +1,342 @@
+{
+  "release": "books-v1",
+  "note": "SHA-256 of each book's EPUB on the books-v1 GitHub release, used to confirm the local EPUB cache before the full-text search index is rebuilt.",
+  "epubs": {
+    "alexander": {
+      "file": "Alexander-Evidences-of-the-Christian-Religion.epub",
+      "sha256": "06cc315a076606b33d0f4521c5f6f789173307b43050c63adc5ff6761b793d78"
+    },
+    "anderson": {
+      "file": "Anderson-Missions-to-the-Oriental-Churches-Vol-1.epub",
+      "sha256": "1ed4556c4ea2881e96cc27a06782de131323706a660d8d3b70e399b59184a850"
+    },
+    "anderson2": {
+      "file": "Anderson-Missions-to-the-Oriental-Churches-Vol-2.epub",
+      "sha256": "06f98d6e764d0ff10b152f4a31be58aaacea1d74f72c90c7e3524a97f807ca24"
+    },
+    "bacon": {
+      "file": "Bacon-An-Inside-View-of-the-Vatican-Council.epub",
+      "sha256": "d5468c2b7fa5ba9ec1df1b001f8e06cb50e6b1af6c753e599b4c2baff10c7e1f"
+    },
+    "baird": {
+      "file": "Baird-Religion-in-America-1844.epub",
+      "sha256": "59ad7bdc171b23c2b44427f0c5c06cad184260d57af49823da5ffb3d1b763857"
+    },
+    "bancroft1": {
+      "file": "Bancroft-History-of-Central-America-Vol-1.epub",
+      "sha256": "b9f7c57f905e3be7c8abacc2d5cb16c68434731d80bf2f935edb629723a19670"
+    },
+    "bancroft2": {
+      "file": "Bancroft-History-of-Central-America-Vol-2.epub",
+      "sha256": "39c56ae992f8f93d0ab564b0ca7b376fab0e71b6768e603c3e42f5799a5a8fd8"
+    },
+    "bancroft3": {
+      "file": "Bancroft-History-of-Central-America-Vol-3.epub",
+      "sha256": "af0dc3a4c9d2ec1cdda766724e301ad8a7f78b13f4833dd70f07e2394bec7c8c"
+    },
+    "bernal1": {
+      "file": "Bernal-Diaz-True-History-of-the-Conquest-of-New-Spain-Vol-1.epub",
+      "sha256": "b6128a79509e206ea531d64f18adf7baa978b0e4281ee9a42a7ea622ad8e8701"
+    },
+    "bernal2": {
+      "file": "Bernal-Diaz-True-History-of-the-Conquest-of-New-Spain-Vol-2.epub",
+      "sha256": "f452cb368d2eb791b6545c7a2d2f94966d0792b43ce05ebba2f7fed9d4d8b2e4"
+    },
+    "bernal4": {
+      "file": "Bernal-Diaz-True-History-of-the-Conquest-of-New-Spain-Vol-4.epub",
+      "sha256": "b1b7dec71f8bd158442543df1696b4f7cf979eeeb888656ee758c1f598c8b239"
+    },
+    "bernal5": {
+      "file": "Bernal-Diaz-True-History-of-the-Conquest-of-New-Spain-Vol-5.epub",
+      "sha256": "f559df9ac99e846f34ccf8748a0de25e106f96748a52ee21d2fa5cb5df2ba869"
+    },
+    "blanco": {
+      "file": "Blanco-White-Practical-and-Internal-Evidence-against-Catholicism.epub",
+      "sha256": "c6f3ff1c5a58b786f1adc4eb1f0f421af6d22e1606996c1642eb6890220eec0c"
+    },
+    "bourne": {
+      "file": "Bourne-Narratives-of-the-Career-of-Hernando-de-Soto.epub",
+      "sha256": "788bae86038b86c59ba5c81c6a66389636808855e68fcf55f0de31128959515a"
+    },
+    "burke1": {
+      "file": "Burke-A-History-of-Spain-Vol-1.epub",
+      "sha256": "dfbf95df7d5af16428a57eaae849def2bee5f29d74c128c08e7c1ed84e6a7e53"
+    },
+    "burke2": {
+      "file": "Burke-A-History-of-Spain-Vol-2.epub",
+      "sha256": "aac01b0fc27f14f9da07448ad9a36ad7b9c7841f71c87c435d83d94cc1bc077c"
+    },
+    "chapman": {
+      "file": "Chapman-A-History-of-Spain.epub",
+      "sha256": "7f5e8930462360956f3b0a723e66fa9423586d4e2c2be69891ee6cc222c09177"
+    },
+    "chiniquy": {
+      "file": "Chiniquy-Fifty-Years-in-the-Church-of-Rome.epub",
+      "sha256": "ab338f13958e8929b1bedfa8eb1404978832492063b5e6204234ab823197541f"
+    },
+    "chiniquypriest": {
+      "file": "Chiniquy-The-Priest-the-Woman-and-the-Confessional.epub",
+      "sha256": "4857065c513070790baff7bc4d1ca950811c2d0c628d6a20dcacd106f31419b2"
+    },
+    "dorchester": {
+      "file": "Dorchester-Christianity-in-the-United-States.epub",
+      "sha256": "f96f4c8fd6083f934adb2b3016182dea43468d44664847c7624070db342bed8e"
+    },
+    "dwightrevived": {
+      "file": "Dwight-Christianity-Revived-in-the-East.epub",
+      "sha256": "aff7c7776651e59b088215b327a4f64e8106838d81bb09e59ea2681e0223aa5a"
+    },
+    "dwightturkey": {
+      "file": "Dwight-Christianity-in-Turkey.epub",
+      "sha256": "b39d1ece3f9d6f6957c06605ba0d0be4ab4acfdf5fa53da1df778a2895c0a666"
+    },
+    "edgar": {
+      "file": "Edgar-The-Variations-of-Popery.epub",
+      "sha256": "4194c570da7099e4bec06dd606e4d1a9c63f3732d979cd99fa6c8b7087fe2881"
+    },
+    "elliott": {
+      "file": "Elliott-Delineation-of-Roman-Catholicism.epub",
+      "sha256": "3f961f01a696711eb4c48aed4d7c3f465587f2cb2fab40e548e4c0656ff1c298"
+    },
+    "faber": {
+      "file": "Faber-The-Difficulties-of-Romanism.epub",
+      "sha256": "653254a023ef27ab896e1c62fea324edf63e81fa66bc2e460f08081821c4d4d0"
+    },
+    "fairbanks": {
+      "file": "Fairbanks-History-of-Florida.epub",
+      "sha256": "50e7a8090cf135d4a77155e7e1dd75ebdffa2cf34e44d451e3acff104942f5d0"
+    },
+    "gavazzi": {
+      "file": "Gavazzi-Lectures-Complete.epub",
+      "sha256": "254dfde3348b97790b8cbf49826987b7356d5f2097e4db59204776e41588bf59"
+    },
+    "gayer": {
+      "file": "Gayer-Papal-Infallibility-and-Supremacy.epub",
+      "sha256": "ce1eb28b6b93202ef07442f68769a5dc293e024db9217c8152028375fbfb304f"
+    },
+    "giustiniani": {
+      "file": "Giustiniani-Papal-Rome-As-It-Is.epub",
+      "sha256": "30546ef6ff4d9c16a45d5e39ed973938c6fc3cfbe6c6e24dc25191fbf31f1d3d"
+    },
+    "gladstone": {
+      "file": "Gladstone-Rome-and-the-Newest-Fashions-in-Religion.epub",
+      "sha256": "42613eed18ccb4341e14755c1fb7ebb2a64ddfe2b272c4ee5e89a458e5eb10d1"
+    },
+    "goodell": {
+      "file": "Goodell-Forty-Years-in-the-Turkish-Empire.epub",
+      "sha256": "5c188f870e98f9a97c1018487824cd440f39b8fb0e6b1a5096e750c4118b65d5"
+    },
+    "guericke": {
+      "file": "Guericke-Manual-of-Church-History.epub",
+      "sha256": "03ae3ceb03701ec1772a6c546d8a8e874c4a7b2b502990480f9a0ced319b0213"
+    },
+    "hase1": {
+      "file": "Hase-Handbook-to-the-Controversy-with-Rome-Vol-1.epub",
+      "sha256": "49095cc841141da09eb4f8a349c600be185675864f591475eedc2904aaab0748"
+    },
+    "hase2": {
+      "file": "Hase-Handbook-to-the-Controversy-with-Rome-Vol-2.epub",
+      "sha256": "261d2ac35907c77f2a9319a9101ee1e971ec21f4667494feb4ddfe43a61dabeb"
+    },
+    "headley": {
+      "file": "Headley-Letters-from-Italy.epub",
+      "sha256": "76ae43da944f66aba211e1aea71cf42671f37ad36b25c18a10c93a55437cfe82"
+    },
+    "higginson": {
+      "file": "Higginson-History-of-the-United-States.epub",
+      "sha256": "0f5c01628c3afa02d81458b3f2dd30aadd4dbc0e68aaab6b4ce794d95db48aea"
+    },
+    "hoensbroech1": {
+      "file": "Hoensbroech-Fourteen-Years-a-Jesuit-Vol-1.epub",
+      "sha256": "e8ff6fd1178d05cd3ff62b687e981edfc795e473aabeeb540b47f6bfb03f3cc0"
+    },
+    "hoensbroech2": {
+      "file": "Hoensbroech-Fourteen-Years-a-Jesuit-Vol-2.epub",
+      "sha256": "486060acbf2fc3f633fdb21ea05b75f45675251438f49445fb9ba68b8a0d6da8"
+    },
+    "hopkins": {
+      "file": "Hopkins-The-Church-of-Rome-in-Her-Primitive-Purity.epub",
+      "sha256": "583f06f1c0a5fa8dc191cc8fbfc9cc75e591246f1b131c1f3e13bee0e608f29c"
+    },
+    "hume": {
+      "file": "Hume-The-Spanish-People.epub",
+      "sha256": "d574b57d638af58b2fa77e35681e9119083caebe4241389d07af24dafe4925a6"
+    },
+    "irving": {
+      "file": "Irving-Conquest-of-Granada.epub",
+      "sha256": "b46216ae69cbe21bd0fee817debdecd5afea41a78c020397196619723331ef93"
+    },
+    "james1": {
+      "file": "Chronicle-of-James-I-King-of-Aragon-Vol-1.epub",
+      "sha256": "d74348970c21816bbd57a91dd2b035d391b3da6607e8780bcab5d8a2609e2a11"
+    },
+    "james2": {
+      "file": "Chronicle-of-James-I-King-of-Aragon-Vol-2.epub",
+      "sha256": "d31fc5211dc694697f35a2c54608126afeafac764a8493bd77347f6b4cf78ec7"
+    },
+    "janus": {
+      "file": "Janus-The-Pope-and-the-Council.epub",
+      "sha256": "70e8c90dcd7a313d2910b43730c812f51cf2594e0f7695bbc83e8d6777f01730"
+    },
+    "jessup1": {
+      "file": "Jessup-Fifty-Three-Years-in-Syria-Vol-1.epub",
+      "sha256": "b65e5193c2d8329807e1d2e7e2c9fc3984f91f09912ef45d9d5c95f7d4695950"
+    },
+    "jessup2": {
+      "file": "Jessup-Fifty-Three-Years-in-Syria-Vol-2.epub",
+      "sha256": "f762be54fb6926af46879fe971f8a2bbcfce8357227009810bcf81d5968a3b36"
+    },
+    "king": {
+      "file": "King-The-Oriental-Church-and-the-Latin.epub",
+      "sha256": "cbc0912a407094f8283f175d6d8c5731e70ca75527056e9f6109876e5861d58e"
+    },
+    "lea1": {
+      "file": "Lea-A-History-of-the-Inquisition-of-Spain-Vol-1.epub",
+      "sha256": "1aadffe1adbbf37c251b8dc7723d10767c52683b5caa4f3269d8d619e46baee4"
+    },
+    "lea2": {
+      "file": "Lea-A-History-of-the-Inquisition-of-Spain-Vol-2.epub",
+      "sha256": "6e4d6450efc51f67597059cbf5abac4e16a7aadbdb8747ad94da007347b182f8"
+    },
+    "lea3": {
+      "file": "Lea-A-History-of-the-Inquisition-of-Spain-Vol-3.epub",
+      "sha256": "420de393d8ca5dafbbf38f7db7822b928caee48b0e1fc42a3e07d73252c37657"
+    },
+    "lea4": {
+      "file": "Lea-A-History-of-the-Inquisition-of-Spain-Vol-4.epub",
+      "sha256": "a822e2a54cad4b0a6b96de76897a4d7c3d2f9d9df81833b43c7a7ad8536295b6"
+    },
+    "littledale": {
+      "file": "Littledale-Plain-Reasons-against-Joining-the-Church-of-Rome.epub",
+      "sha256": "b9bda6e3abe97cdb38351bf698d0155b1175052b3df67d1816df8f3bd8f9063e"
+    },
+    "lowery": {
+      "file": "Lowery-The-Spanish-Settlements-Vol-I.epub",
+      "sha256": "c70f9cceb7c0c97be9358fa0d7f26126de2dd6da7dbf008501f9bc94e9bb729e"
+    },
+    "lowery2": {
+      "file": "Lowery-The-Spanish-Settlements-Vol-II.epub",
+      "sha256": "4fa5b57af792d3ffbf0eec87d2a1eac92f4b4ee3bff567f124c0b4a77049b7f0"
+    },
+    "majlisi": {
+      "file": "Majlisi-Life-and-Religion-of-Mohammed.epub",
+      "sha256": "95b026a5f9a8ba7320378179ac8aaae24f6663e192b04359c6d9f7f15818ea3b"
+    },
+    "martinicono": {
+      "file": "Martin-A-History-of-the-Iconoclastic-Controversy.epub",
+      "sha256": "f11fccaa0b35f2ade42e5562e5e2f3c779deed732059a737626617d99ec2f87a"
+    },
+    "mcrie": {
+      "file": "McCrie-Reformation-in-Italy.epub",
+      "sha256": "3ccc6db0129295d5ab2a78186107fd23529411b0458dd27da7c7f36b0a815fc1"
+    },
+    "monk": {
+      "file": "Monk-Awful-Disclosures-and-Six-Months-in-a-Convent.epub",
+      "sha256": "796baf619cbae0030f436343a43a5192dea1113e85649391563aefe3a92272bc"
+    },
+    "muir": {
+      "file": "Muir-The-Life-of-Mahomet.epub",
+      "sha256": "faa1492b17bd5be9fdd5b24ba2a6c7706181a33d1fc6d35ba4a117ff27a0b681"
+    },
+    "murray": {
+      "file": "Murray-Letters-to-Bishop-Hughes.epub",
+      "sha256": "ffd274254a0d9c43b1d45c0dabcbb1477f15b066d5f6634b412c1bbf17c0d582"
+    },
+    "murrayhome": {
+      "file": "Murray-Romanism-at-Home.epub",
+      "sha256": "7c7c2a78d98ccde6c2cbd3d82e3309d414f31f014a08c9384b5baf2e9d20fa04"
+    },
+    "peck": {
+      "file": "Peck-Notes-on-Ecclesiology.epub",
+      "sha256": "80023763992482529936af62b271d517c07c7f8a159bc1a3afe576e546e38b06"
+    },
+    "pfander": {
+      "file": "Pfander-The-Mizanul-Haqq.epub",
+      "sha256": "2c8d34e0d62e1f8017ff4a8a0afe41765878e21249c14c27e5fd86a10befc81e"
+    },
+    "platina1": {
+      "file": "Platina-Lives-of-the-Popes-Vol-1.epub",
+      "sha256": "541b1dd5e5d6479fb8d972ad9ceaf0a32397a84ed335ab172fedefcc1ed6a383"
+    },
+    "platina2": {
+      "file": "Platina-Lives-of-the-Popes-Vol-2.epub",
+      "sha256": "da7ffe99672edd37432696949365cdcb9a3520d34c465f4e60be95ab37a06968"
+    },
+    "popery": {
+      "file": "A-Watchman-History-of-Popery.epub",
+      "sha256": "730a3c93a6f457965dfbdada734dccd4df4cf79b4e9f0299fa4b92aaf3f32482"
+    },
+    "rycaut": {
+      "file": "Rycaut-A-Continuation-of-the-Lives-of-the-Popes.epub",
+      "sha256": "cea9375f6f3e8756ae68c58ac117590d5799bc9c23af52f1152473910b23392e"
+    },
+    "schaff": {
+      "file": "Schaff-Our-Fathers-Faith-and-Ours.epub",
+      "sha256": "10b987b6f372a08864fb049d76b7900d5cc35bcbd618c4e766fdb08b3f11d7f7"
+    },
+    "schulte": {
+      "file": "Schulte-Roman-Catholicism-Old-and-New.epub",
+      "sha256": "1276e0d150d5216dbd969afb827c020392ec810e85adfd2df7df063df737ebea"
+    },
+    "seymour": {
+      "file": "Seymour-Mornings-among-the-Jesuits-at-Rome.epub",
+      "sha256": "d59a059b587df34841a7d70a4809b519ac3dad95c22f808a0c54dd75c4757615"
+    },
+    "seymourevenings": {
+      "file": "Seymour-Evenings-with-the-Romanists.epub",
+      "sha256": "b3f49ea3d7c5331b671592977f6de00cec57d87c2fd1fd04dd690e2593b6c067"
+    },
+    "smith": {
+      "file": "Smith-The-United-States-An-Outline-of-Political-History.epub",
+      "sha256": "124fe94cc9179d1477c9f0ae47d2209eacbf7a9ce2cf7bd43ef8d8a84f98820a"
+    },
+    "smyth": {
+      "file": "Smyth-Apostolical-Succession.epub",
+      "sha256": "43063fae8e5ff17c02aa9db2afe9f3e932c831922e91cf935f777d8ca0a1d3c8"
+    },
+    "thompson": {
+      "file": "Thompson-The-Papacy-and-the-Civil-Power.epub",
+      "sha256": "be386f5277f999886e79130ba6cd9a5181f75d358a61761a0c9ceb59d343f3c4"
+    },
+    "thornton": {
+      "file": "Thornton-The-Pulpit-of-the-American-Revolution.epub",
+      "sha256": "353ad2922d6126a9f31a5f05c8f82b567ccaae64a7705bff26733d0b36157998"
+    },
+    "tisdall": {
+      "file": "Tisdall-The-Original-Sources-of-the-Quran.epub",
+      "sha256": "e6ff6447446e53635cb4d2fdecee0f81a135eb994d2def7b51d3aab1f3155c7a"
+    },
+    "vandyke": {
+      "file": "Van-Dyke-Popery-The-Foe-of-the-Church-and-of-the-Republic.epub",
+      "sha256": "89c079719ff354b92dac98bfa0fb1ffebffbed4068257a8f4858878cb6643c03"
+    },
+    "watsonphilip2": {
+      "file": "Watson-History-of-the-Reign-of-Philip-the-Second.epub",
+      "sha256": "53fbf627db2664a7c62452cfe9ea91ae7f6e44b6fc92bb00a9dd5a28b650a256"
+    },
+    "watsonphilip3": {
+      "file": "Watson-History-of-the-Reign-of-Philip-the-Third.epub",
+      "sha256": "1f625d085e4796a0f08f6891a3af3871e471351aa368fcc2fcb8804e548156bc"
+    },
+    "wherry1": {
+      "file": "Wherry-Comprehensive-Commentary-on-the-Quran-Vol-1.epub",
+      "sha256": "4ac0dcec325d5abce6761d8a800c86eaac61f76673dfe2cf295cecb3b7b1af26"
+    },
+    "wherry2": {
+      "file": "Wherry-Comprehensive-Commentary-on-the-Quran-Vol-2.epub",
+      "sha256": "496a187a120e8651e1376a7ee10cfef346644340a0bffd6457309249d0035f46"
+    },
+    "wherry3": {
+      "file": "Wherry-Comprehensive-Commentary-on-the-Quran-Vol-3.epub",
+      "sha256": "25a08255b0594cff215dede9b3c2d8acfd85bda28b43be83670d3b1b8c4dde15"
+    },
+    "wherry4": {
+      "file": "Wherry-Comprehensive-Commentary-on-the-Quran-Vol-4.epub",
+      "sha256": "a9c1ff7afae86af14eb493b565f8ee83e7de354bc708921edb07d15ffaa6fd5c"
+    },
+    "wright": {
+      "file": "Wright-Priest-and-Nun.epub",
+      "sha256": "65a4fd6f8da59a56dcb81b9892ed464b3c058af706097c48a3dc17cd82880780"
+    }
+  }
+}
