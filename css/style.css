@@ -2148,7 +2148,9 @@ blockquote.book-excerpt { margin: 1.2rem 0 1.4rem; }
   .fulltext-submit { width: 100%; }
 }
 
-/* Suggested searches under the full-text search box */
+/* Suggested searches under the full-text search box.
+   Chips use the site's burgundy accent (like the series pills and buttons),
+   with a light burgundy tint on hover and a solid burgundy fill when selected. */
 .search-suggest {
   display: flex;
   flex-wrap: wrap;
@@ -2175,34 +2177,67 @@ blockquote.book-excerpt { margin: 1.2rem 0 1.4rem; }
 .search-suggest-chip {
   display: inline-flex;
   align-items: center;
+  -webkit-appearance: none;
+  appearance: none;
   min-height: 40px;
   padding: 0.3rem 0.9rem;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--burgundy);
   border-radius: 999px;
-  background: var(--paper);
-  color: var(--ink-soft);
+  background: var(--paper-card, var(--paper));
+  color: var(--burgundy);
   font-family: "EB Garamond", "Cormorant Garamond", serif;
   font-size: 1.02rem;
   line-height: 1.3;
   cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 .search-suggest-chip:hover {
+  background: rgba(139, 30, 30, 0.08);
   color: var(--burgundy);
   border-color: var(--burgundy);
 }
 .search-suggest-chip:focus-visible {
-  color: var(--burgundy);
-  border-color: var(--burgundy);
   outline: 2px solid var(--burgundy);
   outline-offset: 2px;
 }
-.search-suggest-chip[aria-pressed="true"] {
+.search-suggest-chip[aria-pressed="true"],
+.search-suggest-chip[aria-pressed="true"]:hover {
   background: var(--burgundy);
   border-color: var(--burgundy);
   color: #f8f1e4;
+}
+.search-suggest-shuffle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 40px;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--burgundy);
+  font-family: "EB Garamond", "Cormorant Garamond", serif;
+  font-size: 0.98rem;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.search-suggest-shuffle[hidden] { display: none; }
+.search-suggest-shuffle svg { display: block; flex: 0 0 auto; }
+.search-suggest-shuffle:hover {
+  background: rgba(139, 30, 30, 0.08);
+  border-color: var(--burgundy);
+}
+.search-suggest-shuffle:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 2px;
+  border-color: var(--burgundy);
 }
 @media (max-width: 520px) {
   .search-suggest { gap: 0.35rem 0.5rem; }
   .search-suggest-label { flex-basis: 100%; }
   .search-suggest-chip { min-height: 44px; padding: 0.35rem 0.95rem; }
+  .search-suggest-shuffle { min-height: 44px; }
 }

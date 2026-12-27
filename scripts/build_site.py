@@ -1635,51 +1635,151 @@ def build_404(data):
 
 
 # Suggested full-text searches shown as clickable chips under the search box.
-# Each term was checked against the live index to confirm it returns results.
+# Each term was checked against the search index to confirm it returns results.
+# The page shows SEARCH_SUGGESTIONS_SHOWN of these at a time, picked at random on
+# each load (and by the Shuffle button). Without JavaScript the fallback set is shown.
 SEARCH_SUGGESTIONS = [
     "Council of Trent",
     "Las Casas",
-    "Cortés",
+    "papal infallibility",
+    "Inquisition",
     "Jesuits",
     "Huguenots",
-    "Inquisition",
+    "Cortés",
     "Augustine",
     "justification",
+    "purgatory",
+    "indulgences",
+    "transubstantiation",
+    "Waldenses",
+    "Vatican",
+    "Cyprian",
+    "Chrysostom",
+    "Erasmus",
+    "Calvin",
+    "Luther",
+    "Moctezuma",
+    "Tenochtitlan",
+    "De Soto",
+    "Florida",
+    "Syria",
+    "Damascus",
+    "Koran",
+    "Constantinople",
+    "Nicaea",
+    "Armenia",
+    "Philip II",
+    "Spain",
+    "Islam",
 ]
+SEARCH_SUGGESTIONS_FALLBACK = ["Council of Trent", "Las Casas", "Cortés", "Jesuits", "Huguenots", "Inquisition", "Augustine", "justification"]
+SEARCH_SUGGESTIONS_SHOWN = 8
 
 
 def render_search_suggestions():
     items = "\n".join(
         f'        <li><button type="button" class="search-suggest-chip" data-query="{esc(t)}" '
         f'aria-label="Search for {esc(t)}">{esc(t)}</button></li>'
-        for t in SEARCH_SUGGESTIONS
+        for t in SEARCH_SUGGESTIONS_FALLBACK
     )
+    pool_json = json.dumps(SEARCH_SUGGESTIONS, ensure_ascii=False).replace("<", "\\u003c")
     return (
         '    <div class="search-suggest" id="search-suggest" role="group" aria-labelledby="search-suggest-label">\n'
         '      <p class="search-suggest-label" id="search-suggest-label">Try searching:</p>\n'
-        '      <ul class="search-suggest-list">\n'
+        '      <ul class="search-suggest-list" id="search-suggest-list">\n'
         f"{items}\n"
         '      </ul>\n'
+        '      <button type="button" class="search-suggest-shuffle" id="search-suggest-shuffle" hidden '
+        'aria-label="Shuffle: show different suggested searches">'
+        '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" fill="none" '
+        'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/>'
+        '</svg><span>Shuffle</span></button>\n'
+        f'      <script type="application/json" id="search-suggest-pool">{pool_json}</script>\n'
         '    </div>'
     )
 
 
 SEARCH_SUGGEST_SCRIPT = """<script>
-    /* Suggested searches: fill the search box and run the search right away. */
+    /* Suggested searches: show a random set of chips, let Shuffle pick a new set,
+       and run the search right away when a chip is clicked. */
     (function () {
       var box = document.getElementById("search-suggest");
+      var list = document.getElementById("search-suggest-list");
       var form = document.getElementById("fulltext-search");
       var input = document.getElementById("fulltext-q");
-      if (!box || !form || !input) return;
-      var chips = Array.prototype.slice.call(box.querySelectorAll(".search-suggest-chip"));
-      function markCurrent() {
-        var q = input.value.trim().toLowerCase();
-        chips.forEach(function (c) {
-          if (c.getAttribute("data-query").toLowerCase() === q) c.setAttribute("aria-pressed", "true");
-          else c.removeAttribute("aria-pressed");
+      var shuffleBtn = document.getElementById("search-suggest-shuffle");
+      var poolEl = document.getElementById("search-suggest-pool");
+      if (!box || !list || !form || !input) return;
+      var SHOWN = 8;
+      var pool = [];
+      try { pool = JSON.parse(poolEl ? poolEl.textContent : "[]"); } catch (e) { pool = []; }
+      if (!Array.isArray(pool)) pool = [];
+
+      function norm(s) { return String(s || "").trim().replace(/\\s+/g, " ").toLowerCase(); }
+      function currentTerm() {
+        var q = norm(input.value).replace(/^["“]|["”]$/g, "");
+        for (var i = 0; i < pool.length; i++) if (norm(pool[i]) === q) return pool[i];
+        return null;
+      }
+      function shuffle(a) {
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      function visibleTerms() {
+        return Array.prototype.map.call(list.querySelectorAll(".search-suggest-chip"), function (c) {
+          return c.getAttribute("data-query");
         });
       }
-      chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+      function makeChip(t) {
+        var li = document.createElement("li");
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "search-suggest-chip";
+        b.setAttribute("data-query", t);
+        b.setAttribute("aria-label", "Search for " + t);
+        b.setAttribute("aria-pressed", "false");
+        b.textContent = t;
+        li.appendChild(b);
+        return li;
+      }
+      function render(terms) {
+        list.textContent = "";
+        terms.forEach(function (t) { list.appendChild(makeChip(t)); });
+        markCurrent();
+      }
+      // A fresh random set of SHOWN terms. A term the visitor is currently
+      // searching for (if it is in the pool) always stays visible.
+      function pick(keep, avoid) {
+        var order = shuffle(pool.slice());
+        var chosen = order.slice(0, Math.min(SHOWN, order.length));
+        if (keep && chosen.indexOf(keep) === -1) chosen[chosen.length - 1] = keep;
+        if (avoid && pool.length > SHOWN) {
+          var same = chosen.length === avoid.length && chosen.every(function (t) { return avoid.indexOf(t) !== -1; });
+          if (same) {
+            for (var i = 0; i < order.length; i++) {
+              if (chosen.indexOf(order[i]) === -1) {
+                for (var k = 0; k < chosen.length; k++) {
+                  if (chosen[k] !== keep) { chosen[k] = order[i]; break; }
+                }
+                break;
+              }
+            }
+          }
+        }
+        return shuffle(chosen);
+      }
+      function markCurrent() {
+        var q = norm(input.value).replace(/^["“]|["”]$/g, "");
+        Array.prototype.forEach.call(list.querySelectorAll(".search-suggest-chip"), function (c) {
+          if (norm(c.getAttribute("data-query")) === q) c.setAttribute("aria-pressed", "true");
+          else c.setAttribute("aria-pressed", "false");
+        });
+      }
+
       box.addEventListener("click", function (e) {
         var chip = e.target.closest ? e.target.closest(".search-suggest-chip") : null;
         if (!chip || !box.contains(chip)) return;
@@ -1689,11 +1789,27 @@ SEARCH_SUGGEST_SCRIPT = """<script>
         else form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
         markCurrent();
       });
+      if (shuffleBtn) {
+        shuffleBtn.addEventListener("click", function () {
+          render(pick(currentTerm(), visibleTerms()));
+        });
+      }
       input.addEventListener("input", markCurrent);
-      window.addEventListener("popstate", markCurrent);
-      // search.js (deferred) fills the box from ?q= after this script runs.
-      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", markCurrent);
-      else markCurrent();
+      window.addEventListener("popstate", function () { setTimeout(markCurrent, 0); });
+
+      function init() {
+        // search.js (deferred) fills the box from ?q= before DOMContentLoaded.
+        if (pool.length) {
+          var urlQ = new URLSearchParams(window.location.search).get("q");
+          if (urlQ && !input.value) input.value = urlQ;
+          render(pick(currentTerm(), null));
+          if (shuffleBtn && pool.length > SHOWN) shuffleBtn.hidden = false;
+        } else {
+          markCurrent();
+        }
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
     })();
   </script>"""
 
