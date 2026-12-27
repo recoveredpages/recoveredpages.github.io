@@ -1634,6 +1634,70 @@ def build_404(data):
 """
 
 
+# Suggested full-text searches shown as clickable chips under the search box.
+# Each term was checked against the live index to confirm it returns results.
+SEARCH_SUGGESTIONS = [
+    "Council of Trent",
+    "Las Casas",
+    "Cortés",
+    "Jesuits",
+    "Huguenots",
+    "Inquisition",
+    "Augustine",
+    "justification",
+]
+
+
+def render_search_suggestions():
+    items = "\n".join(
+        f'        <li><button type="button" class="search-suggest-chip" data-query="{esc(t)}" '
+        f'aria-label="Search for {esc(t)}">{esc(t)}</button></li>'
+        for t in SEARCH_SUGGESTIONS
+    )
+    return (
+        '    <div class="search-suggest" id="search-suggest" role="group" aria-labelledby="search-suggest-label">\n'
+        '      <p class="search-suggest-label" id="search-suggest-label">Try searching:</p>\n'
+        '      <ul class="search-suggest-list">\n'
+        f"{items}\n"
+        '      </ul>\n'
+        '    </div>'
+    )
+
+
+SEARCH_SUGGEST_SCRIPT = """<script>
+    /* Suggested searches: fill the search box and run the search right away. */
+    (function () {
+      var box = document.getElementById("search-suggest");
+      var form = document.getElementById("fulltext-search");
+      var input = document.getElementById("fulltext-q");
+      if (!box || !form || !input) return;
+      var chips = Array.prototype.slice.call(box.querySelectorAll(".search-suggest-chip"));
+      function markCurrent() {
+        var q = input.value.trim().toLowerCase();
+        chips.forEach(function (c) {
+          if (c.getAttribute("data-query").toLowerCase() === q) c.setAttribute("aria-pressed", "true");
+          else c.removeAttribute("aria-pressed");
+        });
+      }
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+      box.addEventListener("click", function (e) {
+        var chip = e.target.closest ? e.target.closest(".search-suggest-chip") : null;
+        if (!chip || !box.contains(chip)) return;
+        input.value = chip.getAttribute("data-query");
+        // Submitting the form runs the search at once (no typing delay) and updates ?q= in the URL.
+        if (typeof form.requestSubmit === "function") form.requestSubmit();
+        else form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+        markCurrent();
+      });
+      input.addEventListener("input", markCurrent);
+      window.addEventListener("popstate", markCurrent);
+      // search.js (deferred) fills the box from ?q= after this script runs.
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", markCurrent);
+      else markCurrent();
+    })();
+  </script>"""
+
+
 def build_search(data):
     site = data["site"]
     total = len(data["books"])
@@ -1694,6 +1758,8 @@ def build_search(data):
       <p class="search-hint" id="fulltext-hint">Press <kbd>/</kbd> to reach this box. Put quotation marks around a phrase if you prefer.</p>
     </form>
 
+{render_search_suggestions()}
+
     <p class="search-status" id="search-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <p class="search-note" id="search-note" hidden></p>
     <ol class="search-results" id="search-results" aria-label="Search results"></ol>
@@ -1711,6 +1777,7 @@ def build_search(data):
   <script src="js/site.js" defer></script>
   <script src="js/prototype.js" defer></script>
   <script src="js/search.js" defer></script>
+  {SEARCH_SUGGEST_SCRIPT}
 </body>
 </html>
 """

@@ -72,6 +72,20 @@
       <p class="search-hint" id="fulltext-hint">Press <kbd>/</kbd> to reach this box. Put quotation marks around a phrase if you prefer.</p>
     </form>
 
+    <div class="search-suggest" id="search-suggest" role="group" aria-labelledby="search-suggest-label">
+      <p class="search-suggest-label" id="search-suggest-label">Try searching:</p>
+      <ul class="search-suggest-list">
+        <li><button type="button" class="search-suggest-chip" data-query="Council of Trent" aria-label="Search for Council of Trent">Council of Trent</button></li>
+        <li><button type="button" class="search-suggest-chip" data-query="Las Casas" aria-label="Search for Las Casas">Las Casas</button></li>
+        <li><button type="button" class="search-suggest-chip" data-query="Cortés" aria-label="Search for Cortés">Cortés</button></li>
+        <li><button type="button" class="search-suggest-chip" data-query="Jesuits" aria-label="Search for Jesuits">Jesuits</button></li>
+        <li><button type="button" class="search-suggest-chip" data-query="Huguenots" aria-label="Search for Huguenots">Huguenots</button></li>
+        <li><button type="button" class="search-suggest-chip" data-query="Inquisition" aria-label="Search for Inquisition">Inquisition</button></li>
+        <li><button type="button" class="search-suggest-chip" data-query="Augustine" aria-label="Search for Augustine">Augustine</button></li>
+        <li><button type="button" class="search-suggest-chip" data-query="justification" aria-label="Search for justification">justification</button></li>
+      </ul>
+    </div>
+
     <p class="search-status" id="search-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <p class="search-note" id="search-note" hidden></p>
     <ol class="search-results" id="search-results" aria-label="Search results"></ol>
@@ -113,5 +127,37 @@
   <script src="js/site.js" defer></script>
   <script src="js/prototype.js" defer></script>
   <script src="js/search.js" defer></script>
+  <script>
+    /* Suggested searches: fill the search box and run the search right away. */
+    (function () {
+      var box = document.getElementById("search-suggest");
+      var form = document.getElementById("fulltext-search");
+      var input = document.getElementById("fulltext-q");
+      if (!box || !form || !input) return;
+      var chips = Array.prototype.slice.call(box.querySelectorAll(".search-suggest-chip"));
+      function markCurrent() {
+        var q = input.value.trim().toLowerCase();
+        chips.forEach(function (c) {
+          if (c.getAttribute("data-query").toLowerCase() === q) c.setAttribute("aria-pressed", "true");
+          else c.removeAttribute("aria-pressed");
+        });
+      }
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+      box.addEventListener("click", function (e) {
+        var chip = e.target.closest ? e.target.closest(".search-suggest-chip") : null;
+        if (!chip || !box.contains(chip)) return;
+        input.value = chip.getAttribute("data-query");
+        // Submitting the form runs the search at once (no typing delay) and updates ?q= in the URL.
+        if (typeof form.requestSubmit === "function") form.requestSubmit();
+        else form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+        markCurrent();
+      });
+      input.addEventListener("input", markCurrent);
+      window.addEventListener("popstate", markCurrent);
+      // search.js (deferred) fills the box from ?q= after this script runs.
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", markCurrent);
+      else markCurrent();
+    })();
+  </script>
 </body>
 </html>

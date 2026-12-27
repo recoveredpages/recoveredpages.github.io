@@ -297,3 +297,18 @@
   border-color: var(--btn-fill);
   color: var(--btn-text);
 }
+:root[data-theme="dark"] .search-suggest-chip {
+  background: var(--paper-card);
+  color: var(--ink-soft);
+  border-color: var(--rule-strong);
+}
+:root[data-theme="dark"] .search-suggest-chip:hover,
+:root[data-theme="dark"] .search-suggest-chip:focus-visible {
+  color: var(--burgundy);
+  border-color: var(--burgundy);
+}
+:root[data-theme="dark"] .search-suggest-chip[aria-pressed="true"] {
+  background: var(--btn-fill);
+  border-color: var(--btn-fill);
+  color: var(--btn-text);
+}
