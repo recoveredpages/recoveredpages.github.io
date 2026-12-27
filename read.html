@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3ead8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16120e" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>
+    /* Runs before first paint: stored choice, else the system preference. No flash of the wrong theme. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("rp-theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") {
+        t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" sizes="180x180">
+  <meta name="description" content="Read any of the 92 books on Recovered Pages online in your browser, free.">
+  <meta name="robots" content="noindex, follow">
+  <title>Read online — Recovered Pages</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dark.css">
+  <link rel="stylesheet" href="css/reader.css">
+</head>
+<body class="reader-body">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="reader-bar" id="reader-bar">
+    <div class="reader-bar-inner">
+      <div class="reader-bar-top">
+        <a class="reader-brand" href="index.html">Recovered Pages</a>
+        <a class="reader-back" id="reader-back" href="index.html"><span aria-hidden="true">←</span> Library</a>
+        <div class="reader-book">
+          <a class="reader-book-title" id="reader-title" href="index.html">Read online</a>
+          <span class="reader-book-author" id="reader-author"></span>
+        </div>
+        <div class="reader-downloads" aria-label="Downloads">
+          <a class="btn btn-pdf" id="reader-pdf" href="index.html">PDF</a>
+          <a class="btn btn-epub" id="reader-epub" href="index.html">EPUB</a>
+        </div>
+        <button type="button" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M5.2 18.8l1.6-1.6M17.2 6.8l1.6-1.6"/></g></svg></button>
+      </div>
+      <div class="reader-tools" id="reader-tools" hidden>
+        <button type="button" class="reader-tool" id="reader-toc-btn" aria-expanded="false" aria-controls="reader-toc">Contents</button>
+        <label class="reader-select-label" for="reader-chapter-select">Chapter</label>
+        <select class="reader-select" id="reader-chapter-select"></select>
+        <div class="reader-font" role="group" aria-label="Text size">
+          <button type="button" class="reader-tool" id="reader-font-down" aria-label="Smaller text">A−</button>
+          <button type="button" class="reader-tool" id="reader-font-up" aria-label="Larger text">A+</button>
+        </div>
+      </div>
+    </div>
+    <div class="reader-toc" id="reader-toc" hidden>
+      <div class="reader-toc-inner">
+        <div class="reader-toc-head">
+          <h2 id="reader-toc-heading">Contents</h2>
+          <button type="button" class="reader-tool" id="reader-toc-close">Close</button>
+        </div>
+        <nav aria-labelledby="reader-toc-heading">
+          <ol class="reader-toc-list" id="reader-toc-list"></ol>
+        </nav>
+      </div>
+    </div>
+    <div class="reader-matchbar" id="reader-matchbar" hidden>
+      <div class="reader-matchbar-inner">
+        <span id="reader-match-text" role="status" aria-live="polite"></span>
+        <button type="button" class="reader-match-btn" id="reader-match-next">Next match</button>
+        <button type="button" class="reader-match-btn reader-match-clear" id="reader-match-clear">Clear</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" class="reader-main">
+    <p class="reader-chapter-label" id="reader-chapter-label"></p>
+    <p class="reader-status" id="reader-status" role="status" aria-live="polite"></p>
+    <article class="reader-content" id="reader-content" tabindex="-1" aria-label="Book text">
+      <noscript><p>The online reader needs JavaScript. You can still <a href="index.html">browse the library</a> and download every book as PDF or EPUB.</p></noscript>
+    </article>
+    <nav class="reader-chapter-nav" aria-label="Chapter navigation">
+      <a class="reader-nav-link reader-nav-prev" id="reader-prev" href="read.html" hidden><span class="reader-nav-dir">← Previous chapter</span><span class="reader-nav-title"></span></a>
+      <a class="reader-nav-link reader-nav-next" id="reader-next" href="read.html" hidden><span class="reader-nav-dir">Next chapter →</span><span class="reader-nav-title"></span></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Recovered Pages</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Library</a>
+        <a href="search.html">Search</a>
+        <a href="about.html">About</a>
+        <a href="index.html#feedback">Feedback</a>
+        <a href="feed.xml">RSS</a>
+        <a href="opds.xml">OPDS</a>
+      </nav>
+      <p>The original texts on this site are in the public domain.</p>
+      <p class="small">Freshly typeset editions in book-style 6×9 PDF and EPUB.</p>
+      <img class="visually-hidden" src="https://librecounter.org/hidden.svg" referrerpolicy="unsafe-url" width="0" height="0" alt="" aria-hidden="true">
+    </div>
+  </footer>
+  <script src="js/site.js" defer></script>
+  <script src="js/reader.js" defer></script>
+</body>
+</html>

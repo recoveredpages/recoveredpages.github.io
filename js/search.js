@@ -81,6 +81,21 @@
     return "books/" + encodeURIComponent(slug) + ".html";
   }
 
+  // Link a passage to the web reader at the chapter and paragraph that contain
+  // the match. Pagefind's result url is "/books/<slug>--NNNN.html" (NNNN is the
+  // passage's chunk number) and locations[0] is the word position of the match.
+  function readerHref(slug, d) {
+    var href = "read.html?book=" + encodeURIComponent(slug);
+    var m = /--(\d+)\.html/.exec(String((d && (d.raw_url || d.url)) || ""));
+    if (m) {
+      href += "&k=" + parseInt(m[1], 10);
+      var loc = d.locations && d.locations.length ? d.locations[0] : 0;
+      href += "&w=" + (parseInt(loc, 10) || 0);
+    }
+    if (state.query) href += "&q=" + encodeURIComponent(state.query);
+    return href;
+  }
+
   // Does the passage text contain the query words consecutively?
   function hasPhrase(content, qw) {
     var cw = words(content);
@@ -185,7 +200,11 @@
       var p = el("p");
       var ex = safeExcerpt(d.excerpt).trim();
       p.innerHTML = "\u2026" + ex + "\u2026";
-      li.appendChild(p);
+      var a = el("a", "search-snippet-link");
+      a.href = readerHref(g.slug, d);
+      a.appendChild(p);
+      a.appendChild(el("span", "search-read-hint", "Read this passage"));
+      li.appendChild(a);
       g.list.appendChild(li);
       g.loaded += 1;
     }

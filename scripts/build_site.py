@@ -10,7 +10,9 @@ Reads data/books.json and generates:
   - sitemap.xml
   - feed.xml (Atom 1.0)
   - opds.xml (OPDS 1.2 acquisition catalog)
+  - read.html (web reader)
   - pagefind/ (full-text search index, rebuilt from the books' EPUBs when they are available)
+  - reader/ (web reader chapters, rebuilt from the books' EPUBs when they or the generator change)
   - images/og/<slug>.jpg (1200x630 link-preview cards; missing ones are generated,
     all are regenerated with --og)
 
@@ -1219,6 +1221,7 @@ def build_book_page(b, data, series_groups, toc=None):
 
     # Downloads
     dl_links = [
+        f'        <a class="btn btn-read" href="../read.html?book={esc(slug)}">Read online</a>',
         f'        <a class="btn btn-pdf" href="{esc(b["pdf"]["url"])}">Download PDF <span class="file-size">{esc(b["pdf"]["size"])}</span></a>',
         f'        <a class="btn btn-epub" href="{esc(b["epub"]["url"])}">Download EPUB <span class="file-size">{esc(b["epub"]["size"])}</span></a>',
     ]
@@ -1342,6 +1345,7 @@ def build_book_page(b, data, series_groups, toc=None):
   <link rel="stylesheet" href="../css/prototype.css">
   <link rel="stylesheet" href="../css/prototype-b.css">
   <link rel="stylesheet" href="../css/dark.css">
+  <link rel="stylesheet" href="../css/reader.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1899,6 +1903,100 @@ def build_search(data):
 """
 
 
+def build_reader_page(data):
+    """read.html: the web reader. Chapter files live in reader/<slug>/ (scripts/build_reader.py)."""
+    total = len(data["books"])
+    desc = f"Read any of the {total} books on Recovered Pages online in your browser, free."
+
+    def nav_link(kind, arrow):
+        return (
+            f'<a class="reader-nav-link reader-nav-{kind}" id="reader-{kind}" href="read.html" hidden>'
+            f'<span class="reader-nav-dir">{arrow}</span>'
+            '<span class="reader-nav-title"></span></a>'
+        )
+
+    bottom_nav = (
+        '    <nav class="reader-chapter-nav" aria-label="Chapter navigation">\n'
+        "      " + nav_link("prev", "← Previous chapter") + "\n"
+        "      " + nav_link("next", "Next chapter →") + "\n"
+        "    </nav>"
+    )
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+{head_theme_and_icons("")}
+  <meta name="description" content="{esc(desc)}">
+  <meta name="robots" content="noindex, follow">
+  <title>Read online — Recovered Pages</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dark.css">
+  <link rel="stylesheet" href="css/reader.css">
+</head>
+<body class="reader-body">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="reader-bar" id="reader-bar">
+    <div class="reader-bar-inner">
+      <div class="reader-bar-top">
+        <a class="reader-brand" href="index.html">Recovered Pages</a>
+        <a class="reader-back" id="reader-back" href="index.html"><span aria-hidden="true">←</span> Library</a>
+        <div class="reader-book">
+          <a class="reader-book-title" id="reader-title" href="index.html">Read online</a>
+          <span class="reader-book-author" id="reader-author"></span>
+        </div>
+        <div class="reader-downloads" aria-label="Downloads">
+          <a class="btn btn-pdf" id="reader-pdf" href="index.html">PDF</a>
+          <a class="btn btn-epub" id="reader-epub" href="index.html">EPUB</a>
+        </div>
+        {THEME_TOGGLE}
+      </div>
+      <div class="reader-tools" id="reader-tools" hidden>
+        <button type="button" class="reader-tool" id="reader-toc-btn" aria-expanded="false" aria-controls="reader-toc">Contents</button>
+        <label class="reader-select-label" for="reader-chapter-select">Chapter</label>
+        <select class="reader-select" id="reader-chapter-select"></select>
+        <div class="reader-font" role="group" aria-label="Text size">
+          <button type="button" class="reader-tool" id="reader-font-down" aria-label="Smaller text">A−</button>
+          <button type="button" class="reader-tool" id="reader-font-up" aria-label="Larger text">A+</button>
+        </div>
+      </div>
+    </div>
+    <div class="reader-toc" id="reader-toc" hidden>
+      <div class="reader-toc-inner">
+        <div class="reader-toc-head">
+          <h2 id="reader-toc-heading">Contents</h2>
+          <button type="button" class="reader-tool" id="reader-toc-close">Close</button>
+        </div>
+        <nav aria-labelledby="reader-toc-heading">
+          <ol class="reader-toc-list" id="reader-toc-list"></ol>
+        </nav>
+      </div>
+    </div>
+    <div class="reader-matchbar" id="reader-matchbar" hidden>
+      <div class="reader-matchbar-inner">
+        <span id="reader-match-text" role="status" aria-live="polite"></span>
+        <button type="button" class="reader-match-btn" id="reader-match-next">Next match</button>
+        <button type="button" class="reader-match-btn reader-match-clear" id="reader-match-clear">Clear</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" class="reader-main">
+    <p class="reader-chapter-label" id="reader-chapter-label"></p>
+    <p class="reader-status" id="reader-status" role="status" aria-live="polite"></p>
+    <article class="reader-content" id="reader-content" tabindex="-1" aria-label="Book text">
+      <noscript><p>The online reader needs JavaScript. You can still <a href="index.html">browse the library</a> and download every book as PDF or EPUB.</p></noscript>
+    </article>
+{bottom_nav}
+  </main>
+
+{render_footer("")}
+  <script src="js/site.js" defer></script>
+  <script src="js/reader.js" defer></script>
+</body>
+</html>
+"""
+
 def build_sitemap(data):
     site_url = data["site"]["url"]
     urls = [f"{site_url}/", f"{site_url}/search.html", f"{site_url}/about.html"]
@@ -2254,6 +2352,8 @@ def main(argv=None):
                          "(default: $RP_EPUB_DIR, ../cos63-epubs, or .epub-cache)")
     ap.add_argument("--rebuild-search", action="store_true",
                     help="rebuild the full-text search index even if its sources are unchanged")
+    ap.add_argument("--rebuild-reader", action="store_true",
+                    help="rebuild the web reader files even if their sources are unchanged")
     args = ap.parse_args(argv)
 
     with open(DATA_PATH, encoding="utf-8") as f:
@@ -2293,6 +2393,10 @@ def main(argv=None):
     with open(os.path.join(ROOT, "search.html"), "w", encoding="utf-8") as f:
         f.write(build_search(data))
 
+    # Write read.html (web reader)
+    with open(os.path.join(ROOT, "read.html"), "w", encoding="utf-8") as f:
+        f.write(build_reader_page(data))
+
     # Write 404.html
     with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
         f.write(build_404(data))
@@ -2331,7 +2435,7 @@ def main(argv=None):
     print(
         f"Built site from data/books.json: {len(data['books'])} books, "
         f"{len(series_groups)} multi-volume sets ({sum(len(v) for v in series_groups.values())} vols), "
-        f"index.html, search.html, about.html, 404.html, sitemap.xml, feed.xml, opds.xml. "
+        f"index.html, search.html, read.html, about.html, 404.html, sitemap.xml, feed.xml, opds.xml. "
         f"Start here: {len(READING_PATHS)} reading paths, all slugs verified."
     )
     print(
@@ -2340,6 +2444,17 @@ def main(argv=None):
         + "."
     )
     print(search_status)
+
+    # Web reader files (reader/). Rebuilt only when the EPUB sources or the generator change.
+    import build_reader
+    try:
+        reader_status = build_reader.build_reader(
+            data["books"], epub_dir=args.search_epubs, force=args.rebuild_reader
+        )
+    except (build_reader.BuildError, build_search_index.BuildError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        sys.exit(1)
+    print(reader_status)
 
 
 if __name__ == "__main__":
