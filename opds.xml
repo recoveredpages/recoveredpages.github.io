@@ -128,7 +128,7 @@
     <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/quirinus.jpg" type="image/jpeg"/>
     <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/quirinus.jpg" type="image/jpeg"/>
     <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Quirinus-Letters-from-Rome-on-the-Council.epub" type="application/epub+zip" title="EPUB (1.4 MB)"/>
-    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Quirinus-Letters-from-Rome-on-the-Council.pdf" type="application/pdf" title="PDF (2.5 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Quirinus-Letters-from-Rome-on-the-Council.pdf" type="application/pdf" title="PDF (2.6 MB)"/>
   </entry>
   <entry>
     <id>https://recoveredpages.github.io/books/tyler.html</id>
