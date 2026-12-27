@@ -23,6 +23,124 @@
   var runId = 0;
   var state = { query: "", groups: [], shown: 0, mode: "" };
 
+  // Filters: narrow the books that matched by category, author, and century.
+  // Book metadata comes from the compact catalog embedded in search.html.
+  var filtersBox = document.getElementById("search-filters");
+  var clearBtn = document.getElementById("search-filters-clear");
+  var filterSel = {
+    category: document.getElementById("search-filter-category"),
+    author: document.getElementById("search-filter-author"),
+    century: document.getElementById("search-filter-century")
+  };
+  var filters = { category: "", author: "", century: "" };
+  var catalog = {};
+  var categoryNames = {};
+  var authorLabels = {};
+  var centuryNames = {};
+  (function readCatalog() {
+    try {
+      var c = document.getElementById("search-catalog");
+      catalog = c ? JSON.parse(c.textContent) : {};
+      var n = document.getElementById("search-category-names");
+      categoryNames = n ? JSON.parse(n.textContent) : {};
+    } catch (e) {
+      catalog = {};
+    }
+    Object.keys(catalog).forEach(function (slug) {
+      var m = catalog[slug];
+      if (m && !(m[1] in authorLabels)) authorLabels[m[1]] = m[2];
+    });
+    if (filterSel.century) {
+      Array.prototype.forEach.call(filterSel.century.options, function (o) {
+        if (o.value) centuryNames[o.value] = o.textContent;
+      });
+    }
+  })();
+
+  function meta(slug) {
+    return catalog[slug] || null;
+  }
+
+  function filtersActive() {
+    return !!(filters.category || filters.author || filters.century);
+  }
+
+  // Does a book pass the active filters? "skip" leaves one filter out, which is
+  // used to count the options of that filter.
+  function passes(slug, skip) {
+    var m = meta(slug);
+    if (!m) return !filtersActive();
+    if (filters.category && skip !== "category" && m[0] !== filters.category) return false;
+    if (filters.author && skip !== "author" && m[1] !== filters.author) return false;
+    if (filters.century && skip !== "century" && String(m[3]) !== filters.century) return false;
+    return true;
+  }
+
+  function readFiltersFromUrl() {
+    var p = new URLSearchParams(window.location.search);
+    var cat = p.get("cat") || p.get("category") || "";
+    var au = p.get("author") || "";
+    var ce = p.get("century") || "";
+    filters.category = Object.prototype.hasOwnProperty.call(categoryNames, cat) ? cat : "";
+    filters.author = Object.prototype.hasOwnProperty.call(authorLabels, au) ? au : "";
+    filters.century = Object.prototype.hasOwnProperty.call(centuryNames, ce) ? ce : "";
+  }
+
+  // Rebuild the options of one filter from the books that matched the query and
+  // the other filters, with counts, keeping the current choice selected.
+  function fillOptions(kind, all) {
+    var sel = filterSel[kind];
+    if (!sel) return;
+    var counts = {};
+    var labels = {};
+    all.forEach(function (g) {
+      if (!passes(g.slug, kind)) return;
+      var m = meta(g.slug);
+      if (!m) return;
+      var v = kind === "category" ? m[0] : kind === "author" ? m[1] : String(m[3]);
+      counts[v] = (counts[v] || 0) + 1;
+      labels[v] = kind === "category" ? (categoryNames[v] || v) : kind === "author" ? m[2] : (centuryNames[v] || v);
+    });
+    var current = filters[kind];
+    if (current && !(current in counts)) {
+      counts[current] = 0;
+      labels[current] = kind === "category" ? (categoryNames[current] || current)
+        : kind === "author" ? (authorLabels[current] || current) : (centuryNames[current] || current);
+    }
+    var values = Object.keys(counts);
+    if (kind === "century") {
+      values.sort(function (a, b) { return Number(a) - Number(b); });
+    } else if (kind === "category") {
+      var order = Array.prototype.map.call(sel.options, function (o) { return o.value; });
+      var catOrder = Object.keys(categoryNames);
+      values.sort(function (a, b) { return catOrder.indexOf(a) - catOrder.indexOf(b); });
+    } else {
+      values.sort(function (a, b) { return a.localeCompare(b, "en", { sensitivity: "base" }); });
+    }
+    var first = sel.options[0];
+    sel.textContent = "";
+    sel.appendChild(first);
+    values.forEach(function (v) {
+      var o = document.createElement("option");
+      o.value = v;
+      o.textContent = labels[v] + " (" + counts[v] + ")";
+      sel.appendChild(o);
+    });
+    sel.value = current;
+    if (sel.value !== current) sel.value = "";
+  }
+
+  function syncFilterUI(all) {
+    if (!filtersBox) return;
+    var show = !!(state.query && all.length);
+    filtersBox.hidden = !show;
+    if (!show) return;
+    fillOptions("category", all);
+    fillOptions("author", all);
+    fillOptions("century", all);
+    if (clearBtn) clearBtn.hidden = !filtersActive();
+  }
+
   function base() {
     // search.html lives at the site root.
     return new URL("pagefind/", window.location.href).href;
@@ -237,6 +355,9 @@
   function updateUrl(q) {
     var url = new URL(window.location.href);
     if (q) url.searchParams.set("q", q); else url.searchParams.delete("q");
+    ["category", "author", "century"].forEach(function (k) {
+      if (q && filters[k]) url.searchParams.set(k === "category" ? "cat" : k, filters[k]); else { url.searchParams.delete(k); if (k === "category") url.searchParams.delete("cat"); }
+    });
     history.replaceState(null, "", url.pathname + url.search + url.hash);
   }
 
@@ -251,6 +372,8 @@
     note.hidden = true;
     if (pushUrl !== false) updateUrl(String(raw || "").trim());
     if (!parsed.words.length) {
+      state = { query: "", all: [], groups: [], shown: 0, mode: "" };
+      syncFilterUI([]);
       setStatus("");
       return;
     }
@@ -283,25 +406,88 @@
     }
     if (id !== runId) return;
 
-    state = { query: parsed.text, groups: groups, shown: 0, mode: mode, phraseWords: parsed.words };
-    var q = "\u201c" + parsed.text + "\u201d";
+    state = { query: parsed.text, all: groups, groups: groups, shown: 0, mode: mode, phraseWords: parsed.words };
     if (!groups.length) {
+      syncFilterUI(groups);
+      var q0 = "\u201c" + parsed.text + "\u201d";
       if (parsed.phrase) {
-        setStatus("No books contain the phrase " + q + (parsed.quoted ? "." : ", and none contain all of its words."));
+        setStatus("No books contain the phrase " + q0 + (parsed.quoted ? "." : ", and none contain all of its words."));
       } else {
-        setStatus("No books contain " + q + ".");
+        setStatus("No books contain " + q0 + ".");
       }
       return;
     }
-    var n = groups.length;
-    if (mode === "phrase") {
-      setStatus(n + " " + bookWord(n) + (n === 1 ? " contains" : " contain") + " the phrase " + q + ".");
-    } else if (mode === "all") {
-      setStatus("No books contain the phrase " + q + ". " + n + " " + bookWord(n) + (n === 1 ? " contains" : " contain") + " all of its words.");
+    await renderFiltered(id);
+  }
+
+  function filterDescription() {
+    var parts = [];
+    if (filters.category) parts.push(categoryNames[filters.category] || filters.category);
+    if (filters.author) parts.push("by " + (authorLabels[filters.author] || filters.author));
+    if (filters.century) parts.push("from the " + (centuryNames[filters.century] || filters.century));
+    return parts.join(", ");
+  }
+
+  // Apply the filters to the books that matched, then show the first page.
+  async function renderFiltered(id) {
+    var all = state.all || [];
+    var groups = filtersActive() ? all.filter(function (g) { return passes(g.slug); }) : all;
+    state.groups = groups;
+    state.shown = 0;
+    results.textContent = "";
+    moreWrap.hidden = true;
+    syncFilterUI(all);
+    var q = "\u201c" + state.query + "\u201d";
+    var n = all.length;
+    var base;
+    if (state.mode === "phrase") {
+      base = n + " " + bookWord(n) + (n === 1 ? " contains" : " contain") + " the phrase " + q + ".";
+    } else if (state.mode === "all") {
+      base = "No books contain the phrase " + q + ". " + n + " " + bookWord(n) + (n === 1 ? " contains" : " contain") + " all of its words.";
     } else {
-      setStatus(n + " " + bookWord(n) + (n === 1 ? " contains" : " contain") + " " + q + ".");
+      base = n + " " + bookWord(n) + (n === 1 ? " contains" : " contain") + " " + q + ".";
+    }
+    if (filtersActive()) {
+      var f = groups.length;
+      if (!f) {
+        setStatus("None of the " + n + " " + bookWord(n) + " matching " + q + " " + (n === 1 ? "is" : "are") +
+          " " + filterDescription() + ". Clear the filters to see all matches.");
+        return;
+      }
+      var desc;
+      if (state.mode === "phrase") {
+        desc = "contain the phrase " + q;
+      } else if (state.mode === "all") {
+        desc = "contain all the words of " + q;
+      } else {
+        desc = "contain " + q;
+      }
+      setStatus("Showing " + f + " of the " + n + " " + bookWord(n) + " that " + desc +
+        ": " + filterDescription() + ".");
+    } else {
+      setStatus(base);
     }
     await showMore(id);
+  }
+
+  function onFilterChange() {
+    ["category", "author", "century"].forEach(function (k) {
+      if (filterSel[k]) filters[k] = filterSel[k].value || "";
+    });
+    updateUrl(state.query || String(input.value || "").trim());
+    if (state.query && state.all) renderFiltered(++runId);
+  }
+
+  ["category", "author", "century"].forEach(function (k) {
+    if (filterSel[k]) filterSel[k].addEventListener("change", onFilterChange);
+  });
+  if (clearBtn) {
+    clearBtn.addEventListener("click", function () {
+      filters = { category: "", author: "", century: "" };
+      updateUrl(state.query || String(input.value || "").trim());
+      if (state.query && state.all) renderFiltered(++runId);
+      if (filterSel.category) filterSel.category.focus();
+    });
   }
 
   var timer = null;
@@ -338,6 +524,7 @@
     input.focus();
   }, true);
 
+  readFiltersFromUrl();
   var initial = new URLSearchParams(window.location.search).get("q") || "";
   if (initial) input.value = initial;
   // Warm the index so the first query is quick.
@@ -347,6 +534,7 @@
   window.addEventListener("popstate", function () {
     var q = new URLSearchParams(window.location.search).get("q") || "";
     input.value = q;
+    readFiltersFromUrl();
     run(q, false);
   });
 })();

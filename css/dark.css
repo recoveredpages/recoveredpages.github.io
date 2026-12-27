@@ -318,3 +318,31 @@
   background: rgba(217, 128, 121, 0.14);
   border-color: var(--burgundy);
 }
+
+/* Full-text search filters and century buttons: warm dark parchment with burgundy accents */
+:root[data-theme="dark"] .search-filters { background: var(--paper-card); border-color: var(--rule-strong); }
+:root[data-theme="dark"] .search-filter select {
+  background-color: var(--paper-bg);
+  color: var(--ink);
+  border-color: var(--burgundy);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23d98079' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] .search-filter select:hover { background-color: #2a221b; }
+:root[data-theme="dark"] .search-filter select option { background: #211b15; color: var(--ink); }
+:root[data-theme="dark"] .search-filters-clear {
+  background: var(--btn-fill);
+  border-color: var(--btn-fill);
+  color: var(--btn-text);
+}
+:root[data-theme="dark"] .search-filters-clear:hover { background: var(--btn-fill-hover); border-color: var(--btn-fill-hover); }
+:root[data-theme="dark"] .era-chip {
+  background: var(--paper-card);
+  color: var(--burgundy);
+  border-color: var(--burgundy);
+}
+:root[data-theme="dark"] .era-chip:hover { background: rgba(217, 128, 121, 0.14); }
+:root[data-theme="dark"] .era-chip.is-active {
+  background: var(--btn-fill);
+  border-color: var(--btn-fill);
+  color: var(--btn-text);
+}

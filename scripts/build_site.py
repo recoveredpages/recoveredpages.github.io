@@ -327,6 +327,29 @@ def start_here_html(books):
     )
 
 
+def century_of(b):
+    """Century of a book's edition year: 1685 -> 17, 1792 -> 18, 1900 -> 19."""
+    y = int(str(b["year"]).strip())
+    return (y - 1) // 100 + 1
+
+
+def ordinal(n):
+    if 10 <= n % 100 <= 20:
+        suffix = "th"
+    else:
+        suffix = {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n}{suffix}"
+
+
+def centuries_present(books):
+    """[(century, count)] for the centuries that have at least one book, ascending."""
+    counts = {}
+    for b in books:
+        c = century_of(b)
+        counts[c] = counts.get(c, 0) + 1
+    return sorted(counts.items())
+
+
 def build_index(data):
     site = data["site"]
     books = data["books"]
@@ -383,7 +406,7 @@ def build_index(data):
         cards_html.append(
             f'      <article class="card" data-added="{esc(b["dateAdded"])}" data-category="{esc(b["category"])}" '
             f'data-author="{esc(b["authorSort"])}" data-work="{esc(b["workSort"])}" data-volume="{b["volume"]}" '
-            f'data-collections="{esc(colls_attr)}" data-year="{esc(b["year"])}" data-audiobook="{has_audio}"'
+            f'data-collections="{esc(colls_attr)}" data-year="{esc(b["year"])}" data-century="{century_of(b)}" data-audiobook="{has_audio}"'
             f' data-topics="{esc(search_topics(b, coll_map))}">\n'
             f'        <a class="cover-link" href="books/{esc(b["slug"])}.html" tabindex="-1" aria-hidden="true">'
             f'<img src="{esc(b["cover"]["path"])}" alt="" width="{b["cover"]["width"]}" height="{b["cover"]["height"]}"{lazy}>{cover_audio_badge(b)}</a>\n'
@@ -411,6 +434,19 @@ def build_index(data):
 
     coll_names_json = json.dumps(coll_map, ensure_ascii=False)
     total_books = len(books)
+
+    era_list = centuries_present(books)
+    era_chips = [
+        f'        <button class="era-chip is-active" type="button" data-century="" aria-pressed="true">'
+        f'All eras <span class="era-count">({total_books})</span></button>'
+    ]
+    for c, n in era_list:
+        era_chips.append(
+            f'        <button class="era-chip" type="button" data-century="{c}" aria-pressed="false">'
+            f'{ordinal(c)} c. <span class="era-count">({n})</span>'
+            f'<span class="visually-hidden">, {n} {"book" if n == 1 else "books"}</span></button>'
+        )
+    era_names_json = json.dumps({str(c): f"{ordinal(c)} century" for c, _ in era_list})
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -499,6 +535,12 @@ def build_index(data):
       <select id="collection-select">
 {chr(10).join(coll_opts)}
       </select>
+    </div>
+    <div class="eras" role="group" aria-labelledby="eras-label">
+      <p class="collections-label eras-label" id="eras-label">Browse by century</p>
+      <div class="era-chips">
+{chr(10).join(era_chips)}
+      </div>
     </div>
     <p class="collections-signup"><a href="#updates">Get an email when a new book is added</a></p>
     <p class="collection-status" id="collection-status" role="status" aria-live="polite"></p>
@@ -616,6 +658,9 @@ def build_index(data):
       var activeCollection = "";
       var collectionAliases = {{ "church-history": "church-history-and-the-papacy" }};
       var announceCount = false;
+      var eraButtons = document.querySelectorAll(".era-chip");
+      var eraNames = {era_names_json};
+      var activeCentury = "";
       var categoryNames = {{ all: "All", theology: "Theology", "church-history": "Church History", history: "History", fiction: "Fiction", audiobooks: "Audiobooks" }};
 
       function readCategory() {{
@@ -643,6 +688,24 @@ def build_index(data):
         var c = new URLSearchParams(window.location.search).get("collection") || "";
         if (Object.prototype.hasOwnProperty.call(collectionAliases, c)) c = collectionAliases[c];
         return Object.prototype.hasOwnProperty.call(collectionNames, c) ? c : "";
+      }}
+
+      function readCentury() {{
+        var c = new URLSearchParams(window.location.search).get("century") || "";
+        return Object.prototype.hasOwnProperty.call(eraNames, c) ? c : "";
+      }}
+
+      function setCenturyUI(c) {{
+        activeCentury = c;
+        eraButtons.forEach(function (btn) {{
+          var on = (btn.getAttribute("data-century") || "") === c;
+          btn.classList.toggle("is-active", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        }});
+      }}
+
+      function matchesCentury(card) {{
+        return !activeCentury || (card.getAttribute("data-century") || "") === activeCentury;
       }}
 
       function inCollection(card, slug) {{
@@ -708,7 +771,7 @@ def build_index(data):
       function applyFilter() {{
         var shown = 0;
         cards().forEach(function (card) {{
-          var show = matchesCategory(card) && inCollection(card, activeCollection) && matchesSearch(card);
+          var show = matchesCategory(card) && inCollection(card, activeCollection) && matchesCentury(card) && matchesSearch(card);
           card.style.display = show ? "" : "none";
           if (show) shown++;
         }});
@@ -724,20 +787,41 @@ def build_index(data):
           var nounS = shown === 1 ? " book" : " books";
           status.textContent = shown + nounS + (shown === 1 ? " matches \u201c" : " match \u201c") + searchQuery + "\u201d" +
             (activeCollection ? " in " + collectionNames[activeCollection] : "") +
-            (activeFilter !== "all" ? " in " + categoryNames[activeFilter] : "");
+            (activeFilter !== "all" ? " in " + categoryNames[activeFilter] : "") +
+            (activeCentury ? " from the " + eraNames[activeCentury] : "");
         }} else if (status) {{
           var noun = shown === 1 ? " book" : " books";
           if (activeCollection) {{
             status.textContent = "Collection: " + collectionNames[activeCollection] + " \u2014 " + shown + noun +
-              (activeFilter !== "all" ? " in " + categoryNames[activeFilter] : "");
-          }} else if (announceCount) {{
-            status.textContent = (activeFilter !== "all" ? categoryNames[activeFilter] + " \u2014 " : "") +
+              (activeFilter !== "all" ? " in " + categoryNames[activeFilter] : "") +
+              (activeCentury ? " from the " + eraNames[activeCentury] : "");
+          }} else if (announceCount || activeCentury) {{
+            var lead = activeFilter !== "all" ? categoryNames[activeFilter] : "";
+            if (activeCentury) lead = lead ? lead + ", " + eraNames[activeCentury] : eraNames[activeCentury];
+            status.textContent = (lead ? lead + " \u2014 " : "") +
               shown + noun + " shown";
           }} else {{
             status.textContent = "";
           }}
         }}
       }}
+
+      function setCentury(c, push) {{
+        setCenturyUI(c);
+        if (push && window.history && history.pushState) {{
+          var url = new URL(window.location.href);
+          if (c) url.searchParams.set("century", c); else url.searchParams.delete("century");
+          history.pushState({{ collection: activeCollection, category: activeFilter, century: c }}, "", url.pathname + url.search + url.hash);
+        }}
+        applyFilter();
+      }}
+
+      eraButtons.forEach(function (btn) {{
+        btn.addEventListener("click", function () {{
+          announceCount = true;
+          setCentury(btn.getAttribute("data-century") || "", true);
+        }});
+      }});
 
       function setCollection(slug, push) {{
         activeCollection = slug;
@@ -771,6 +855,7 @@ def build_index(data):
         activeCollection = readCollection();
         setSearch(readQuery(), false);
         setCategoryUI(readCategory());
+        setCenturyUI(readCentury());
         if (activeFilter !== "all") announceCount = true;
         applyFilter();
       }});
@@ -778,7 +863,7 @@ def build_index(data):
       var recentSection = document.getElementById("recently-added");
       var startHereSection = document.getElementById("start-here");
       function updateRecent() {{
-        var filtering = !!(searchWords.length || activeFilter !== "all" || activeCollection);
+        var filtering = !!(searchWords.length || activeFilter !== "all" || activeCollection || activeCentury);
         if (recentSection) recentSection.hidden = filtering;
         if (startHereSection) startHereSection.hidden = filtering;
       }}
@@ -794,10 +879,12 @@ def build_index(data):
             b.setAttribute("aria-pressed", on ? "true" : "false");
           }});
           activeCollection = "";
+          setCenturyUI("");
           setSearch("", false);
           if (window.history && history.pushState) {{
             var url = new URL(window.location.href);
             url.searchParams.delete("collection");
+            url.searchParams.delete("century");
             url.searchParams.delete("category");
             url.searchParams.delete("q");
             history.pushState({{}}, "", url.pathname + url.search + url.hash);
@@ -826,6 +913,7 @@ def build_index(data):
       activeCollection = readCollection();
       setSearch(readQuery(), false);
       setCategoryUI(readCategory());
+      setCenturyUI(readCentury());
       if (activeFilter !== "all" || activeCollection || searchWords.length) announceCount = true;
       applyFilter();
 
@@ -912,19 +1000,31 @@ def _topic_words(b):
     return words
 
 
-def related_books(b, books, limit=4):
-    """Deterministic related books for a book page.
+def _topic_phrases(b):
+    return {t.strip().lower() for t in str(b.get("topics") or "").split(";") if t.strip()}
 
-    Returns (heading, [books]). Priority: other books sharing a collection with b
-    (more shared collections first, then catalog order), never the book itself and
-    never sibling volumes of the same multi-volume set. If fewer than 3 such books
-    exist, top up with books in the same category, ranked by overlapping topic
-    words, then catalog order. The heading is "More in this collection" when every
-    shown book shares a collection with b, otherwise "Related books".
+
+def related_books(b, books, limit=4):
+    """Deterministic "Related books" for a book page.
+
+    Returns ("Related books", [books]). Every other book is scored by how
+    closely it matches b:
+      + 4 for each shared topic phrase (the ";"-separated topics)
+      + 1 for each shared topic word
+      + 3 for each shared collection
+      + 2 if it is in the same category
+      + 3 if it is by the same author
+    The book itself and the other volumes of its own multi-volume set (already
+    linked in the "In this series" strip) are never shown. At most one volume of
+    any other multi-volume set is shown, so the row is not filled with one set.
+    Ties keep catalog order. If fewer than 3 books score above zero, the row is
+    topped up with books from the same category in catalog order.
     """
     slug = b["slug"]
     sid = _series_id(b)
     colls = set(b.get("collections") or [])
+    phrases = _topic_phrases(b)
+    words = _topic_words(b)
     order = {x["slug"]: i for i, x in enumerate(books)}
 
     def eligible(x):
@@ -935,34 +1035,44 @@ def related_books(b, books, limit=4):
         return True
 
     pool = [x for x in books if eligible(x)]
+    scored = []
+    for x in pool:
+        score = (
+            4 * len(phrases & _topic_phrases(x))
+            + len(words & _topic_words(x))
+            + 3 * len(colls & set(x.get("collections") or []))
+            + (2 if x.get("category") == b.get("category") else 0)
+            + (3 if x.get("authorSort") and x.get("authorSort") == b.get("authorSort") else 0)
+        )
+        if score > 0:
+            scored.append((-score, order[x["slug"]], x))
+    scored.sort(key=lambda t: (t[0], t[1]))
+
     chosen = []
-    if colls:
-        shared = [(len(colls & set(x.get("collections") or [])), x) for x in pool]
-        shared = [(n, x) for n, x in shared if n]
-        shared.sort(key=lambda t: (-t[0], order[t[1]["slug"]]))
-        chosen = [x for _, x in shared]
-    from_collection = len(chosen)
-    used_fallback = False
+    seen_series = set()
+    for _, _, x in scored:
+        xs = _series_id(x)
+        if xs:
+            if xs in seen_series:
+                continue
+            seen_series.add(xs)
+        chosen.append(x)
+        if len(chosen) >= limit:
+            break
     if len(chosen) < 3:
         taken = {x["slug"] for x in chosen}
-        mine = _topic_words(b)
-        fill = []
         for x in pool:
-            if x["slug"] in taken:
-                continue
-            same_cat = x.get("category") == b.get("category")
-            overlap = len(mine & _topic_words(x))
-            if same_cat or overlap:
-                fill.append((0 if same_cat else 1, -overlap, order[x["slug"]], x))
-        fill.sort(key=lambda t: t[:3])
-        for t in fill:
-            if len(chosen) >= limit:
+            if len(chosen) >= 3:
                 break
-            chosen.append(t[3])
-            used_fallback = True
-    chosen = chosen[:limit]
-    heading = "More in this collection" if (colls and not used_fallback and from_collection >= 1) else "Related books"
-    return heading, chosen
+            if x["slug"] in taken or x.get("category") != b.get("category"):
+                continue
+            xs = _series_id(x)
+            if xs and xs in seen_series:
+                continue
+            if xs:
+                seen_series.add(xs)
+            chosen.append(x)
+    return "Related books", chosen[:limit]
 
 
 def preview_pages(b):
@@ -1268,7 +1378,7 @@ def build_book_page(b, data, series_groups, toc=None):
             )
         series_html = (
             f'\n      <nav class="series-nav" aria-labelledby="series-heading-{esc(slug)}">\n'
-            f'        <h2 class="series-nav-heading" id="series-heading-{esc(slug)}">Volumes in this set</h2>\n'
+            f'        <h2 class="series-nav-heading" id="series-heading-{esc(slug)}">In this series</h2>\n'
             f'        <p class="series-nav-title">{esc(b["series"]["name"])}</p>\n'
             f'        <ul class="series-pills">\n'
             f'{chr(10).join(pills)}\n'
@@ -1276,7 +1386,7 @@ def build_book_page(b, data, series_groups, toc=None):
             f'      </nav>'
         )
 
-    # More in this collection / Related books (every book page)
+    # Related books (every book page)
     related_html = ""
     heading, chosen = related_books(b, data["books"])
     if chosen:
@@ -1818,6 +1928,59 @@ SEARCH_SUGGEST_SCRIPT = """<script>
   </script>"""
 
 
+def search_catalog(data):
+    """Compact per-book metadata for the full-text search filters, keyed by slug:
+    [category slug, author key (authorSort), author label, century]."""
+    books = data["books"]
+    labels = {}
+    for b in books:
+        key = b.get("authorSort") or b["author"]
+        # Prefer the shortest display form when one author is written several ways.
+        if key not in labels or len(b["author"]) < len(labels[key]):
+            labels[key] = b["author"]
+    return {
+        b["slug"]: [b["category"], b.get("authorSort") or b["author"], labels[b.get("authorSort") or b["author"]], century_of(b)]
+        for b in books
+    }
+
+
+def render_search_filters(data):
+    cats = data["categories"]
+    cat_opts = ['          <option value="">All categories</option>']
+    for c in cats:
+        cat_opts.append(f'          <option value="{esc(c["slug"])}">{esc(c["name"])}</option>')
+    era_opts = ['          <option value="">All centuries</option>']
+    for c, _n in centuries_present(data["books"]):
+        era_opts.append(f'          <option value="{c}">{ordinal(c)} century</option>')
+    catalog = json.dumps(search_catalog(data), ensure_ascii=False, separators=(",", ":")).replace("<", "\u003c")
+    cat_names = json.dumps({c["slug"]: c["name"] for c in cats}, ensure_ascii=False).replace("<", "\u003c")
+    return (
+        '    <div class="search-filters" id="search-filters" role="group" aria-label="Filter search results" hidden>\n'
+        '      <div class="search-filter">\n'
+        '        <label for="search-filter-category">Category</label>\n'
+        '        <select id="search-filter-category" data-filter="category">\n'
+        + "\n".join(cat_opts) + '\n'
+        '        </select>\n'
+        '      </div>\n'
+        '      <div class="search-filter">\n'
+        '        <label for="search-filter-author">Author</label>\n'
+        '        <select id="search-filter-author" data-filter="author">\n'
+        '          <option value="">All authors</option>\n'
+        '        </select>\n'
+        '      </div>\n'
+        '      <div class="search-filter">\n'
+        '        <label for="search-filter-century">Century</label>\n'
+        '        <select id="search-filter-century" data-filter="century">\n'
+        + "\n".join(era_opts) + '\n'
+        '        </select>\n'
+        '      </div>\n'
+        '      <button type="button" class="search-filters-clear" id="search-filters-clear" hidden>Clear filters</button>\n'
+        f'      <script type="application/json" id="search-catalog">{catalog}</script>\n'
+        f'      <script type="application/json" id="search-category-names">{cat_names}</script>\n'
+        '    </div>'
+    )
+
+
 def build_search(data):
     site = data["site"]
     total = len(data["books"])
@@ -1879,6 +2042,8 @@ def build_search(data):
     </form>
 
 {render_search_suggestions()}
+
+{render_search_filters(data)}
 
     <p class="search-status" id="search-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <p class="search-note" id="search-note" hidden></p>
