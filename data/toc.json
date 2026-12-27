@@ -7483,5 +7483,707 @@
   {
    "label": "Index"
   }
+ ],
+ "foote": [
+  {
+   "label": "Editor’s Notice"
+  },
+  {
+   "label": "Dedication"
+  },
+  {
+   "label": "Introduction"
+  },
+  {
+   "label": "Chapter I"
+  },
+  {
+   "label": "Chapter II"
+  },
+  {
+   "label": "Chapter III"
+  },
+  {
+   "label": "Chapter IV"
+  },
+  {
+   "label": "Chapter V"
+  },
+  {
+   "label": "Chapter VI"
+  },
+  {
+   "label": "Chapter VII"
+  },
+  {
+   "label": "Chapter VIII"
+  },
+  {
+   "label": "Chapter IX"
+  },
+  {
+   "label": "Chapter X"
+  },
+  {
+   "label": "Chapter XI"
+  },
+  {
+   "label": "Chapter XII"
+  },
+  {
+   "label": "Chapter XIII"
+  },
+  {
+   "label": "Chapter XIV"
+  },
+  {
+   "label": "Chapter XV"
+  },
+  {
+   "label": "Chapter XVI"
+  },
+  {
+   "label": "Chapter XVII"
+  },
+  {
+   "label": "Chapter XVIII"
+  },
+  {
+   "label": "Chapter XIX"
+  },
+  {
+   "label": "Chapter XX"
+  },
+  {
+   "label": "Chapter XXI"
+  },
+  {
+   "label": "Appendix"
+  }
+ ],
+ "hussey": [
+  {
+   "label": "Advertisement"
+  },
+  {
+   "label": "Preface"
+  },
+  {
+   "label": "Lecture I"
+  },
+  {
+   "label": "Lecture II"
+  },
+  {
+   "label": "Lecture III"
+  }
+ ],
+ "burgon": [
+  {
+   "label": "Dedication"
+  },
+  {
+   "label": "Preface"
+  },
+  {
+   "label": "Letter I"
+  },
+  {
+   "label": "Letter II"
+  },
+  {
+   "label": "Letter III"
+  },
+  {
+   "label": "Letter IV"
+  },
+  {
+   "label": "Letter V"
+  },
+  {
+   "label": "Letter VI"
+  },
+  {
+   "label": "Letter VII"
+  },
+  {
+   "label": "Letter VIII"
+  },
+  {
+   "label": "Letter IX"
+  },
+  {
+   "label": "Letter X"
+  },
+  {
+   "label": "Letter XI"
+  },
+  {
+   "label": "Letter XII"
+  },
+  {
+   "label": "Letter XIII"
+  },
+  {
+   "label": "Letter XIV"
+  },
+  {
+   "label": "Letter XV"
+  },
+  {
+   "label": "Letter XVI"
+  },
+  {
+   "label": "Letter XVII"
+  },
+  {
+   "label": "Letter XVIII"
+  },
+  {
+   "label": "Letter XIX"
+  },
+  {
+   "label": "Letter XX"
+  },
+  {
+   "label": "Letter XXI"
+  },
+  {
+   "label": "Letter XXII"
+  },
+  {
+   "label": "Letter XXIII"
+  },
+  {
+   "label": "Letter XXIV"
+  },
+  {
+   "label": "Letter XXV"
+  },
+  {
+   "label": "Letter XXVI"
+  }
+ ],
+ "cartwright": [
+  {
+   "label": "Dedication"
+  },
+  {
+   "label": "Preface"
+  },
+  {
+   "label": "First Part",
+   "children": [
+    "Chapter I",
+    "Chapter II",
+    "Chapter III",
+    "Chapter IV",
+    "Chapter V",
+    "Chapter VI",
+    "Chapter VII",
+    "Chapter VIII",
+    "Chapter IX",
+    "Chapter X",
+    "Chapter XI",
+    "Chapter XII",
+    "Chapter XIII",
+    "Chapter XIV",
+    "Chapter XV"
+   ]
+  },
+  {
+   "label": "Second Part",
+   "children": [
+    "Chapter XVI",
+    "Chapter XVII",
+    "Chapter XVIII",
+    "Chapter XIX",
+    "Chapter XX",
+    "Chapter XXI",
+    "Chapter XXII",
+    "Chapter XXIII",
+    "Chapter XXIV",
+    "Chapter XXV",
+    "Chapter XXVI"
+   ]
+  },
+  {
+   "label": "Appendix No. I"
+  },
+  {
+   "label": "Appendix No. II",
+   "children": [
+    "I.",
+    "II.",
+    "III."
+   ]
+  }
+ ],
+ "mariana": [
+  {
+   "label": "The Dedication"
+  },
+  {
+   "label": "The Preface"
+  },
+  {
+   "label": "Table of Chapters"
+  },
+  {
+   "label": "Book the First"
+  },
+  {
+   "label": "Book the Second"
+  },
+  {
+   "label": "Book the Third"
+  },
+  {
+   "label": "Book the Fourth"
+  },
+  {
+   "label": "Book the Fifth"
+  },
+  {
+   "label": "Book the Sixth"
+  },
+  {
+   "label": "Book the Seventh"
+  },
+  {
+   "label": "Book the Eighth"
+  },
+  {
+   "label": "Book the Ninth"
+  },
+  {
+   "label": "Book the Tenth"
+  },
+  {
+   "label": "Book the Eleventh"
+  },
+  {
+   "label": "Book the Twelfth"
+  },
+  {
+   "label": "Book the Thirteenth"
+  },
+  {
+   "label": "Book the Fourteenth"
+  },
+  {
+   "label": "Book the Fifteenth"
+  },
+  {
+   "label": "Book the Sixteenth"
+  },
+  {
+   "label": "Book the Seventeenth"
+  },
+  {
+   "label": "Book the Eighteenth"
+  },
+  {
+   "label": "Book the Nineteenth"
+  },
+  {
+   "label": "Book the Twentieth"
+  },
+  {
+   "label": "Book the Twenty-First"
+  },
+  {
+   "label": "Book the Twenty-Second"
+  },
+  {
+   "label": "Book the Twenty-Third"
+  },
+  {
+   "label": "Book the Twenty-Fourth"
+  },
+  {
+   "label": "Book the Twenty-Fifth"
+  },
+  {
+   "label": "Book the Twenty-Sixth"
+  },
+  {
+   "label": "Book the Twenty-Seventh"
+  },
+  {
+   "label": "Book the Twenty-Eighth"
+  },
+  {
+   "label": "Book the Twenty-Ninth"
+  },
+  {
+   "label": "Book the Thirtieth"
+  },
+  {
+   "label": "A Compendious Supplement to the History of Spain, from the Year 1515 till 1621"
+  },
+  {
+   "label": "The Second Supplement to the History of Spain, from the Year 1621 till 1649"
+  },
+  {
+   "label": "The Supplement to the General History of Spain, from the Year 1650 till 1669"
+  },
+  {
+   "label": "The Index to Mariana's History of Spain"
+  },
+  {
+   "label": "The Index to the Supplement"
+  }
+ ],
+ "robins": [
+  {
+   "label": "Dedication"
+  },
+  {
+   "label": "Preface"
+  },
+  {
+   "label": "Chapter I. The Evidence of Scripture"
+  },
+  {
+   "label": "Chapter II. The Testimony of the Ancient Church"
+  },
+  {
+   "label": "Chapter III. The Origin and Progress of the Usurpation"
+  },
+  {
+   "label": "Chapter IV. Forgeries and Corruption of Documents"
+  },
+  {
+   "label": "Chapter V. Failure of the Succession in the Roman Church"
+  },
+  {
+   "label": "Chapter VI. Want of Unity in Doctrine"
+  },
+  {
+   "label": "Chapter VII. The Council of Trent"
+  },
+  {
+   "label": "Chapter VIII. The Claim of Infallibility"
+  },
+  {
+   "label": "List of Authorities Cited"
+  }
+ ],
+ "quirinus": [
+  {
+   "label": "Preface"
+  },
+  {
+   "label": "Views of the Council"
+  },
+  {
+   "label": "The Future Council"
+  },
+  {
+   "label": "Prince Hohenlohe and the Council"
+  },
+  {
+   "label": "The Council"
+  },
+  {
+   "label": "The Fulda Pastoral"
+  },
+  {
+   "label": "The Bishops and the Council"
+  },
+  {
+   "label": "First Letter"
+  },
+  {
+   "label": "Second Letter"
+  },
+  {
+   "label": "Third Letter"
+  },
+  {
+   "label": "Fourth Letter"
+  },
+  {
+   "label": "Fifth Letter"
+  },
+  {
+   "label": "Sixth Letter"
+  },
+  {
+   "label": "Seventh Letter"
+  },
+  {
+   "label": "Eighth Letter"
+  },
+  {
+   "label": "Ninth Letter"
+  },
+  {
+   "label": "Tenth Letter"
+  },
+  {
+   "label": "Eleventh Letter"
+  },
+  {
+   "label": "Twelfth Letter"
+  },
+  {
+   "label": "Thirteenth Letter"
+  },
+  {
+   "label": "Fourteenth Letter"
+  },
+  {
+   "label": "Fifteenth Letter"
+  },
+  {
+   "label": "Sixteenth Letter"
+  },
+  {
+   "label": "Seventeenth Letter"
+  },
+  {
+   "label": "Eighteenth Letter"
+  },
+  {
+   "label": "Nineteenth Letter"
+  },
+  {
+   "label": "Twentieth Letter"
+  },
+  {
+   "label": "Twenty-First Letter"
+  },
+  {
+   "label": "Twenty-Second Letter"
+  },
+  {
+   "label": "Twenty-Third Letter"
+  },
+  {
+   "label": "Twenty-Fourth Letter"
+  },
+  {
+   "label": "Twenty-Fifth Letter"
+  },
+  {
+   "label": "Twenty-Sixth Letter"
+  },
+  {
+   "label": "Twenty-Seventh Letter"
+  },
+  {
+   "label": "Twenty-Eighth Letter"
+  },
+  {
+   "label": "Twenty-Ninth Letter"
+  },
+  {
+   "label": "Thirtieth Letter"
+  },
+  {
+   "label": "Thirty-First Letter"
+  },
+  {
+   "label": "Thirty-Second Letter"
+  },
+  {
+   "label": "Thirty-Third Letter"
+  },
+  {
+   "label": "Thirty-Fourth Letter"
+  },
+  {
+   "label": "Thirty-Fifth Letter"
+  },
+  {
+   "label": "Thirty-Sixth Letter"
+  },
+  {
+   "label": "Thirty-Seventh Letter"
+  },
+  {
+   "label": "Thirty-Eighth Letter"
+  },
+  {
+   "label": "Thirty-Ninth Letter"
+  },
+  {
+   "label": "Fortieth Letter"
+  },
+  {
+   "label": "Forty-First Letter"
+  },
+  {
+   "label": "Forty-Second Letter"
+  },
+  {
+   "label": "Forty-Third Letter"
+  },
+  {
+   "label": "Forty-Fourth Letter"
+  },
+  {
+   "label": "Forty-Fifth Letter"
+  },
+  {
+   "label": "Forty-Sixth Letter"
+  },
+  {
+   "label": "Forty-Seventh Letter"
+  },
+  {
+   "label": "Forty-Eighth Letter"
+  },
+  {
+   "label": "Forty-Ninth Letter"
+  },
+  {
+   "label": "Fiftieth Letter"
+  },
+  {
+   "label": "Fifty-First Letter"
+  },
+  {
+   "label": "Fifty-Second Letter"
+  },
+  {
+   "label": "Fifty-Third Letter"
+  },
+  {
+   "label": "Fifty-Fourth Letter"
+  },
+  {
+   "label": "Fifty-Fifth Letter"
+  },
+  {
+   "label": "Fifty-Sixty Letter"
+  },
+  {
+   "label": "Fifty-Seventh Letter"
+  },
+  {
+   "label": "Fifty-Eighth Letter"
+  },
+  {
+   "label": "Fifty-Ninth Letter"
+  },
+  {
+   "label": "Sixtieth Letter"
+  },
+  {
+   "label": "Sixty-First Letter"
+  },
+  {
+   "label": "Sixty-Second Letter"
+  },
+  {
+   "label": "Sixty-Third Letter"
+  },
+  {
+   "label": "Sixty-Fourth Letter"
+  },
+  {
+   "label": "Sixty-Fifth Letter"
+  },
+  {
+   "label": "Sixty-Sixth Letter"
+  },
+  {
+   "label": "Sixty-Seventh Letter"
+  },
+  {
+   "label": "Sixty-Eighth Letter"
+  },
+  {
+   "label": "Sixty-Ninth Letter"
+  },
+  {
+   "label": "Appendix I"
+  },
+  {
+   "label": "Appendix II"
+  },
+  {
+   "label": "Appendix III"
+  },
+  {
+   "label": "Appendix IV"
+  },
+  {
+   "label": "Appendix V"
+  }
+ ],
+ "tyler": [
+  {
+   "label": "Treatise I: Primitive Christian Worship",
+   "children": [
+    "Dedication",
+    "Preface",
+    "Part I. — Chapter I",
+    "Part I. — Chapter II",
+    "Part I. — Chapter III",
+    "Part II. — Chapter I",
+    "Part II. — Chapter II",
+    "Part II. — Chapter III",
+    "Part III. — Chapter I",
+    "Part III. — Chapter II",
+    "Part III. — Chapter III",
+    "Part III. — Chapter IV",
+    "Part III. — Chapter V",
+    "Conclusion",
+    "Appendix"
+   ]
+  },
+  {
+   "label": "Treatise II: The Worship of the Blessed Virgin Mary",
+   "children": [
+    "Dedication",
+    "Introduction",
+    "Part I",
+    "Chapter I",
+    "Chapter II",
+    "Chapter III",
+    "Part II",
+    "Chapter II",
+    "Part III",
+    "Chapter I",
+    "Chapter II",
+    "Chapter III",
+    "Chapter IV",
+    "Part IV",
+    "Chapter II",
+    "Chapter III",
+    "Part V",
+    "Chapter I",
+    "Chapter II",
+    "Chapter III",
+    "Chapter IV",
+    "Chapter VI",
+    "Conclusion"
+   ]
+  },
+  {
+   "label": "Treatise III: The Image-Worship of the Church of Rome",
+   "children": [
+    "Dedication",
+    "Preface",
+    "Introduction",
+    "Part I",
+    "Chapter I",
+    "Chapter II",
+    "Chapter III",
+    "Part II",
+    "Chapter I",
+    "Chapter II",
+    "Chapter III",
+    "Chapter IV",
+    "Chapter V",
+    "Chapter II",
+    "Chapter III",
+    "Conclusion"
+   ]
+  }
  ]
 }

@@ -3,11 +3,150 @@
   <id>https://recoveredpages.github.io/opds.xml</id>
   <title>Recovered Pages — Complete Library</title>
   <subtitle>Classic public-domain books, recovered and freshly typeset, free forever</subtitle>
-  <updated>2026-12-23T00:00:00Z</updated>
+  <updated>2026-12-27T00:00:00Z</updated>
   <link rel="self" href="https://recoveredpages.github.io/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://recoveredpages.github.io/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="alternate" href="https://recoveredpages.github.io/" type="text/html"/>
   <author><name>Recovered Pages</name></author>
+  <entry>
+    <id>https://recoveredpages.github.io/books/foote.html</id>
+    <title>The Huguenots; or, Reformed French Church</title>
+    <author><name>William Henry Foote</name></author>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <dc:issued>1870</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>William Henry Foote, a Presbyterian minister and historian of the American churches, tells the story of the Reformed church of France from the revival of religion and learning before 1526 through the wars of religion, the massacre of St. Bartholomew’s Day, the Edict of Nantes and its revocation, and the flight of the Huguenot refugees, many of whom settled in the American colonies. The book describes the principles, character, sufferings and successes of the French Protestants in twenty-one chapters, and an appendix prints the Confession of Faith and the Discipline adopted by the Reformed churches of France in 1559.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/foote.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/foote.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/foote.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Foote-The-Huguenots.epub" type="application/epub+zip" title="EPUB (1.4 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Foote-The-Huguenots.pdf" type="application/pdf" title="PDF (1.9 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/hussey.html</id>
+    <title>The Rise of the Papal Power, Traced in Three Lectures</title>
+    <author><name>Robert Hussey, B.D.</name></author>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <dc:issued>1863</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="church-history-and-the-papacy" label="Church History and the Papacy"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>Robert Hussey, Regius Professor of Ecclesiastical History at Oxford, traces how the early precedence of the church of Rome grew into a claim of supremacy over all Christendom. In three lectures written for his students he follows the appellate jurisdiction asserted at the Council of Sardica, the growth of papal authority in the West, and the claims made in later centuries, drawing on the ancient historians and councils. This second edition of 1863 includes the editor’s memoir of Hussey and the author’s final additions to the notes.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/hussey.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/hussey.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/hussey.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Hussey-Rise-of-the-Papal-Power.epub" type="application/epub+zip" title="EPUB (961 KB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Hussey-Rise-of-the-Papal-Power.pdf" type="application/pdf" title="PDF (1.2 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/burgon.html</id>
+    <title>Letters from Rome to Friends in England</title>
+    <author><name>John William Burgon</name></author>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <dc:issued>1862</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>John William Burgon, later Dean of Chichester, wrote these letters while serving as chaplain to the English congregation in Rome in 1860. Twenty of them first appeared in the Guardian. They describe the journey to Rome, the services and ceremonies of the Roman church, the catacombs and their early Christian inscriptions and paintings, the Codex Vaticanus, and excursions to Ostia, Naples and the Bay of Baiae. The volume includes facsimiles of inscriptions from the catacombs and other monuments.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/burgon.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/burgon.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/burgon.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Burgon-Letters-from-Rome.epub" type="application/epub+zip" title="EPUB (13.6 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Burgon-Letters-from-Rome.pdf" type="application/pdf" title="PDF (17.9 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/cartwright.html</id>
+    <title>The Jesuits: Their Constitution and Teaching: An Historical Sketch</title>
+    <author><name>W. C. Cartwright</name></author>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <dc:issued>1876</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="the-jesuits" label="The Jesuits"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>W. C. Cartwright’s historical sketch of the Society of Jesus grew out of two articles in the Quarterly Review. The first part examines the constitution of the Society: its foundation by Ignatius Loyola, the organization framed by Loyola, the powers of the General and the congregations, the training of novices, and the system of reports and inspection. The second part examines Jesuit teaching, including its moral theology and casuistry. Appendices print manuscript transcripts in Italian and Latin.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/cartwright.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/cartwright.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/cartwright.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Cartwright-The-Jesuits.epub" type="application/epub+zip" title="EPUB (992 KB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Cartwright-The-Jesuits.pdf" type="application/pdf" title="PDF (1.2 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/mariana.html</id>
+    <title>The General History of Spain</title>
+    <author><name>Juan de Mariana</name></author>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <dc:issued>1699</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <summary>Juan de Mariana, the Spanish Jesuit historian, wrote the Historia general de España, first published in Latin and then in Spanish. Captain John Stevens’s English translation of 1699 carries the history from the legendary first peopling of Spain by Tubal, through the Romans, Visigoths and the Moorish conquest, to the reigns of Ferdinand and Isabella and Charles V. Three supplements continue the narrative from 1515 to 1669, covering the reigns of Philip II, Philip III and Philip IV. The short marginal notes of the 1699 folio are set inline, and the original indexes are kept.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/mariana.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/mariana.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/mariana.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Mariana-General-History-of-Spain.epub" type="application/epub+zip" title="EPUB (2.5 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Mariana-General-History-of-Spain.pdf" type="application/pdf" title="PDF (19.3 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/robins.html</id>
+    <title>The Whole Evidence against the Claims of the Roman Church</title>
+    <author><name>Sanderson Robins, M.A.</name></author>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <dc:issued>1855</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>Sanderson Robins, Rector of St. James’s, Dover, argues that the controversy with Rome turns on the claim of papal supremacy, and gathers the evidence against that claim. Eight chapters examine the evidence of Scripture, the testimony of the ancient church, the origin and progress of the usurpation, forgeries and corruption of documents, the failure of succession in the Roman church, the want of unity in doctrine, the Council of Trent, and the claim of infallibility. A list of authorities cited closes the book.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/robins.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/robins.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/robins.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Robins-The-Whole-Evidence-Against-the-Claims-of-the-Roman-Church.epub" type="application/epub+zip" title="EPUB (1.4 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Robins-The-Whole-Evidence-Against-the-Claims-of-the-Roman-Church.pdf" type="application/pdf" title="PDF (3.5 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/quirinus.html</id>
+    <title>Letters from Rome on the Council</title>
+    <author><name>Quirinus</name></author>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <dc:issued>1870</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="church-history" label="Church History"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <category term="church-history-and-the-papacy" label="Church History and the Papacy"/>
+    <summary>Written under the name Quirinus by Johann Joseph Ignaz von Döllinger, with Lord Acton, Johann Friedrich and other correspondents in Rome, these letters first appeared in the Allgemeine Zeitung during the First Vatican Council. They report the preparations for the Council, its debates and procedures, and the struggle over the definition of papal infallibility, from the standpoint of Catholics opposed to the definition. The authorized English translation by Henry Nutcombe Oxenham includes the preface, six preliminary essays, sixty-nine letters, and appendices.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/quirinus.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/quirinus.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/quirinus.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Quirinus-Letters-from-Rome-on-the-Council.epub" type="application/epub+zip" title="EPUB (1.4 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Quirinus-Letters-from-Rome-on-the-Council.pdf" type="application/pdf" title="PDF (2.5 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/tyler.html</id>
+    <title>Three Treatises on Roman Catholic Worship</title>
+    <author><name>James Endell Tyler, B.D.</name></author>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <dc:issued>1840</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <summary>This combined edition brings together three treatises by James Endell Tyler, Rector of St. Giles-in-the-Fields and Canon of St. Paul’s, written between 1840 and 1847. Primitive Christian Worship (1840) examines the invocation of saints and angels and of the Blessed Virgin Mary by the evidence of Holy Scripture and the early church. The Worship of the Blessed Virgin Mary (1844) traces the growth of devotion to Mary, and The Image-Worship of the Church of Rome (1847) examines the veneration of images. Each treatise is reproduced complete.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/tyler.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/tyler.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/tyler.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Tyler-Three-Treatises-on-Roman-Catholic-Worship.epub" type="application/epub+zip" title="EPUB (1.4 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Tyler-Three-Treatises-on-Roman-Catholic-Worship.pdf" type="application/pdf" title="PDF (5.6 MB)"/>
+  </entry>
   <entry>
     <id>https://recoveredpages.github.io/books/tisdall.html</id>
     <title>The Original Sources of the Qur’ân</title>

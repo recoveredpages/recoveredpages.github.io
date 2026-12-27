@@ -337,6 +337,38 @@
     "wright": {
       "file": "Wright-Priest-and-Nun.epub",
       "sha256": "65a4fd6f8da59a56dcb81b9892ed464b3c058af706097c48a3dc17cd82880780"
+    },
+    "foote": {
+      "file": "Foote-The-Huguenots.epub",
+      "sha256": "5a497c34ca7763cfbf8e9e3b32e128e2d4822ef69b1ff2a92d36b6a6733dcbca"
+    },
+    "hussey": {
+      "file": "Hussey-Rise-of-the-Papal-Power.epub",
+      "sha256": "7a896918b0d9cfcee8abd82a7abcb6ca247b9f61f782f0eeeffbcd0a0adcb683"
+    },
+    "burgon": {
+      "file": "Burgon-Letters-from-Rome.epub",
+      "sha256": "6681b300d0c74c3e61444d5f93b19547557d11c5f8d034d7f7ea63097132a0f5"
+    },
+    "cartwright": {
+      "file": "Cartwright-The-Jesuits.epub",
+      "sha256": "44642ce59f336d6ba0ff9cafc92943499baccaf65fd241eb37d383747ec4f65b"
+    },
+    "mariana": {
+      "file": "Mariana-General-History-of-Spain.epub",
+      "sha256": "27e37c6e28405e79bc7949bf9de9c8aabd605f3605ebdaa860d5e4905f99cca0"
+    },
+    "robins": {
+      "file": "Robins-The-Whole-Evidence-Against-the-Claims-of-the-Roman-Church.epub",
+      "sha256": "0a7e03b2fe35c18067fc16b3bb116bd18e7d22a1aef2cf7c77d17407f06066c1"
+    },
+    "quirinus": {
+      "file": "Quirinus-Letters-from-Rome-on-the-Council.epub",
+      "sha256": "0f4ac6ee809eedb155ae7d246ac422d1dd318bca3ce1bfd323c51730d8b31f05"
+    },
+    "tyler": {
+      "file": "Tyler-Three-Treatises-on-Roman-Catholic-Worship.epub",
+      "sha256": "5de736db355de79f63afd7894069314e0d118a797cac0253214edc54c222cad9"
     }
   }
 }
