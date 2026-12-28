@@ -4863,8 +4863,8 @@
       ],
       "year": "1862",
       "published": "1862",
-      "length": "303 pages",
-      "words": 126275,
+      "length": "311 pages",
+      "words": 127069,
       "dateAdded": "2026-12-27",
       "metaDescription": "Letters from Rome to Friends in England by John William Burgon (1862): description and free PDF and EPUB download from Recovered Pages.",
       "cardDescriptionHtml": "John William Burgon, later Dean of Chichester, wrote these letters while serving as chaplain to the English congregation in Rome in 1860. Twenty of them first appeared in the Guardian. They describe the journey to Rome, the services and ceremonies of the Roman church, the catacombs and their early Christian inscriptions and paintings, the Codex Vaticanus, and excursions to Ostia, Naples and the Bay of Baiae. The volume includes facsimiles of inscriptions from the catacombs and other monuments.",
@@ -4883,12 +4883,12 @@
       "pdf": {
         "url": "https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Burgon-Letters-from-Rome.pdf",
         "filename": "Burgon-Letters-from-Rome.pdf",
-        "size": "17.9 MB"
+        "size": "16.9 MB"
       },
       "epub": {
         "url": "https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Burgon-Letters-from-Rome.epub",
         "filename": "Burgon-Letters-from-Rome.epub",
-        "size": "13.6 MB"
+        "size": "13.3 MB"
       },
       "cover": {
         "path": "images/covers/burgon.jpg",
@@ -4903,7 +4903,7 @@
       ],
       "audio": null,
       "series": null,
-      "proseHtml": "<p class=\"edition-note\">London: John Murray, 1862. Dedication, preface, twenty-six letters, and the original illustrations, including the facsimiles of early Christian inscriptions and the plate of the Codex Vaticanus.</p>\n<blockquote class=\"book-excerpt\">\n<p class=\"book-excerpt-label\">Excerpt</p>\n<p>In strictness, these were not “Letters from Rome.” A traveller who resides but a short time in that wondrous city, has no leisure to prepare Letters for the press. Scarcely is he able to jot down, with punctuality, the impressions of the passing hour; especially if, to every other claim on his time, are superadded the duties,—(let me rather say, the privileges,)—of a Chaplain.</p>\n</blockquote>\n<h2 class=\"summary-heading\">Overview</h2>\n<p class=\"lede\">John William Burgon, later Dean of Chichester, wrote these letters while serving as chaplain to the English congregation in Rome in 1860. Twenty of them first appeared in the Guardian. They describe the journey to Rome, the services and ceremonies of the Roman church, the catacombs and their early Christian inscriptions and paintings, the Codex Vaticanus, and excursions to Ostia, Naples and the Bay of Baiae. The volume includes facsimiles of inscriptions from the catacombs and other monuments.</p>"
+      "proseHtml": "<p class=\"edition-note\">London: John Murray, 1862. Dedication, preface, twenty-six letters, and the original illustrations, including the facsimiles of early Christian inscriptions and the plate of the Codex Vaticanus. The cover is a newly designed cover, using the original edition’s Good Shepherd engraving.</p>\n<blockquote class=\"book-excerpt\">\n<p class=\"book-excerpt-label\">Excerpt</p>\n<p>In strictness, these were not “Letters from Rome.” A traveller who resides but a short time in that wondrous city, has no leisure to prepare Letters for the press. Scarcely is he able to jot down, with punctuality, the impressions of the passing hour; especially if, to every other claim on his time, are superadded the duties,—(let me rather say, the privileges,)—of a Chaplain.</p>\n</blockquote>\n<h2 class=\"summary-heading\">Overview</h2>\n<p class=\"lede\">John William Burgon, later Dean of Chichester, wrote these letters while serving as chaplain to the English congregation in Rome in 1860. Twenty of them first appeared in the Guardian. They describe the journey to Rome, the services and ceremonies of the Roman church, the catacombs and their early Christian inscriptions and paintings, the Codex Vaticanus, and excursions to Ostia, Naples and the Bay of Baiae. The volume includes facsimiles of inscriptions from the catacombs and other monuments.</p>"
     },
     {
       "slug": "cartwright",

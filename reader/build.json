@@ -1,10 +1,10 @@
 {
-  "fingerprint": "f888a230090a7c60534a145ea65aca444b6eb522708888b720da4fa67cde3100",
+  "fingerprint": "9f358f21cf7d3875bdda376b301730998aab1e21515f5c9b8e19f6c0e81a9f32",
   "format": 1,
   "books": 92,
-  "chapters": 3483,
-  "paragraphs": 216777,
+  "chapters": 3485,
+  "paragraphs": 216415,
   "chunks": 4451,
-  "images": 606,
-  "imageBytes": 46212100
+  "images": 605,
+  "imageBytes": 46140778
 }
