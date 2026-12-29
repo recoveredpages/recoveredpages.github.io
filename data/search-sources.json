@@ -369,6 +369,10 @@
     "tyler": {
       "file": "Tyler-Three-Treatises-on-Roman-Catholic-Worship.epub",
       "sha256": "5de736db355de79f63afd7894069314e0d118a797cac0253214edc54c222cad9"
+    },
+    "jenkins": {
+      "file": "Jenkins-Privilege-of-Peter.epub",
+      "sha256": "d55364b7e257a537a1c79b0750d532ea95e92069b1fd6c3223c953836337108a"
     }
   }
 }

@@ -8185,5 +8185,42 @@
     "Conclusion"
    ]
   }
+ ],
+ "jenkins": [
+  {
+   "label": "Dedication"
+  },
+  {
+   "label": "Preface"
+  },
+  {
+   "label": "Part I — The Claim Tested by the Law of Privilege"
+  },
+  {
+   "label": "PART II — The Privilegium Petri in the Light of the First Six General Councils and of the Western Councils (1409–1562)",
+   "children": [
+    "The Testimony of the Council of Nice",
+    "The Council of Constantinople",
+    "The Council of Ephesus",
+    "The Council of Chalcedon",
+    "The Sixth General Council",
+    "Section II — The “Privilegium Petri” Confronted with the Councils of Pisa, Constance, Basle, and Trent",
+    "The Council of Constance",
+    "The Council of Basle",
+    "The “Petrine Privilege” and the History of the Council of Trent"
+   ]
+  },
+  {
+   "label": "PART III — The “Privilegium Petri” and its Results, as Regarded by the Popes Themselves",
+   "children": [
+    "The Popes on their Own Infallibility"
+   ]
+  },
+  {
+   "label": "Conclusion"
+  },
+  {
+   "label": "Appendix — The Petrine Claims and the Condemnation of Galileo"
+  }
  ]
 }

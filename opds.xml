@@ -3,11 +3,29 @@
   <id>https://recoveredpages.github.io/opds.xml</id>
   <title>Recovered Pages — Complete Library</title>
   <subtitle>Classic public-domain books, recovered and freshly typeset, free forever</subtitle>
-  <updated>2026-12-27T00:00:00Z</updated>
+  <updated>2026-12-29T00:00:00Z</updated>
   <link rel="self" href="https://recoveredpages.github.io/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://recoveredpages.github.io/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="alternate" href="https://recoveredpages.github.io/" type="text/html"/>
   <author><name>Recovered Pages</name></author>
+  <entry>
+    <id>https://recoveredpages.github.io/books/jenkins.html</id>
+    <title>The Privilege of Peter, and the Claims of the Roman Church Confronted with the Scriptures, the Councils, and the Testimony of the Popes Themselves</title>
+    <author><name>Robert Charles Jenkins</name></author>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <dc:issued>1875</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="theology" label="Theology"/>
+    <category term="roman-catholicism-and-reformation-controversy" label="Roman Catholicism and Reformation Controversy"/>
+    <category term="church-history-and-the-papacy" label="Church History and the Papacy"/>
+    <summary>Robert Charles Jenkins, Rector of Lyminge and Honorary Canon of Canterbury, tests the Roman claim to the “Privilege of Peter” against Scripture, the early and Western councils, and the testimony of the popes themselves. Written five years after Vatican I, this 1875 London edition also includes an appendix on the Petrine claims and the condemnation of Galileo.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/jenkins.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/jenkins.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/jenkins.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Jenkins-Privilege-of-Peter.epub" type="application/epub+zip" title="EPUB (841 KB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Jenkins-Privilege-of-Peter.pdf" type="application/pdf" title="PDF (663 KB)"/>
+  </entry>
   <entry>
     <id>https://recoveredpages.github.io/books/foote.html</id>
     <title>The Huguenots; or, Reformed French Church</title>

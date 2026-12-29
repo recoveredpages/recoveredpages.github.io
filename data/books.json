@@ -5183,6 +5183,60 @@
       "audio": null,
       "series": null,
       "proseHtml": "<p class=\"edition-note\">Combined edition of three treatises by James Endell Tyler, B.D.: Primitive Christian Worship (London: J. G. F. &amp; J. Rivington, 1840), The Worship of the Blessed Virgin Mary (1844), and The Image-Worship of the Church of Rome (1847).</p>\n<blockquote class=\"book-excerpt\">\n<p class=\"book-excerpt-label\">Excerpt</p>\n<p>MEMBERS of the Church of Rome, and members of the Church of England, have too long entertained towards each other feelings of hostility. Instead of being drawn together as brethren by the cords of that one faith which all Catholics hold dear, their sentiments of sympathy and affection have been absorbed by the abhorrence with which each body has regarded the characteristic tenets of its adversary.</p>\n</blockquote>\n<h2 class=\"summary-heading\">Overview</h2>\n<p class=\"lede\">This combined edition brings together three treatises by James Endell Tyler, Rector of St. Giles-in-the-Fields and Canon of St. Paul’s, written between 1840 and 1847. Primitive Christian Worship (1840) examines the invocation of saints and angels and of the Blessed Virgin Mary by the evidence of Holy Scripture and the early church. The Worship of the Blessed Virgin Mary (1844) traces the growth of devotion to Mary, and The Image-Worship of the Church of Rome (1847) examines the veneration of images. Each treatise is reproduced complete.</p>"
+    },
+    {
+      "slug": "jenkins",
+      "title": "The Privilege of Peter, and the Claims of the Roman Church Confronted with the Scriptures, the Councils, and the Testimony of the Popes Themselves",
+      "author": "Robert Charles Jenkins",
+      "authorSort": "Jenkins, Robert Charles",
+      "workSort": "Privilege of Peter, and the Claims of the Roman Church Confronted with the Scriptures, the Councils, and the Testimony of the Popes Themselves",
+      "volume": 0,
+      "category": "theology",
+      "categoryLabel": "Theology",
+      "topics": "Privilege of Peter; papal supremacy; papal infallibility; First Vatican Council; general councils; Scripture; Galileo; Church of England",
+      "collections": [
+        "roman-catholicism-and-reformation-controversy",
+        "church-history-and-the-papacy"
+      ],
+      "year": "1875",
+      "published": "1875",
+      "length": "88 pages",
+      "words": 38557,
+      "dateAdded": "2026-12-29",
+      "metaDescription": "The Privilege of Peter, and the Claims of the Roman Church Confronted with the Scriptures, the Councils, and the Testimony of the Popes Themselves by Robert Charles Jenkins (1875): description and free PDF and EPUB download from Recovered Pages.",
+      "cardDescriptionHtml": "Robert Charles Jenkins, Rector of Lyminge and Honorary Canon of Canterbury, tests the Roman claim to the “Privilege of Peter” against Scripture, the early and Western councils, and the testimony of the popes themselves. Written five years after Vatican I, this 1875 London edition also includes an appendix on the Petrine claims and the condemnation of Galileo.",
+      "sources": [
+        {
+          "label": "Internet Archive",
+          "url": "https://archive.org/details/privilegepetera00jenkgoog"
+        }
+      ],
+      "sourceDetailHtml": "<a href=\"https://archive.org/details/privilegepetera00jenkgoog\" rel=\"noopener noreferrer\" target=\"_blank\">Internet Archive<span class=\"visually-hidden\"> (opens in a new tab)</span></a>",
+      "kindleUrl": null,
+      "pdf": {
+        "url": "https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Jenkins-Privilege-of-Peter.pdf",
+        "filename": "Jenkins-Privilege-of-Peter.pdf",
+        "size": "663 KB"
+      },
+      "epub": {
+        "url": "https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Jenkins-Privilege-of-Peter.epub",
+        "filename": "Jenkins-Privilege-of-Peter.epub",
+        "size": "841 KB"
+      },
+      "cover": {
+        "path": "images/covers/jenkins.jpg",
+        "ogPath": "images/og/jenkins.jpg",
+        "width": 480,
+        "height": 720,
+        "credit": "Cover engraving: William Woolnoth, “View from the S. West” of Canterbury Cathedral, from Illustrative Views of the Metropolitan Cathedral Church of Canterbury (Canterbury: Henry Ward, 1836), drawn by T. Hastings; public domain, via Internet Archive."
+      },
+      "previews": [
+        "images/previews/jenkins-1.jpg",
+        "images/previews/jenkins-2.jpg"
+      ],
+      "audio": null,
+      "series": null,
+      "proseHtml": "<p class=\"edition-note\">London: Henry S. King &amp; Co., 1875. Dedication, preface, three parts, conclusion, and an appendix on the Petrine claims and the condemnation of Galileo.</p>\n<blockquote class=\"book-excerpt\">\n<p class=\"book-excerpt-label\">Excerpt</p>\n<p>THE assertion of the claim of the Roman Church on the ground of the “Privilege of Peter,” and the constant recurrence to this legal form of speech, as though it most accurately expressed that special law upon which the jurisdiction of the papacy both temporal and spiritual is based, removes the entire controversy on the supremacy from the province of Divinity into the more strictly governed region of law, and enables us to apply to it those principles and rules by which every merely civil or temporal claim of privilege would be tested and examined.</p>\n</blockquote>\n<h2 class=\"summary-heading\">Overview</h2>\n<p class=\"lede\">Robert Charles Jenkins, Rector of Lyminge and Honorary Canon of Canterbury, tests the Roman claim to the “Privilege of Peter” against Scripture, the early and Western councils, and the testimony of the popes themselves. Written five years after Vatican I, this 1875 London edition also includes an appendix on the Petrine claims and the condemnation of Galileo.</p>"
     }
   ]
 }
