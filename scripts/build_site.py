@@ -1232,13 +1232,28 @@ def toc_html(b, toc):
     items = toc.get(b["slug"]) or []
     if not items:
         return ""
-    n = sum(1 + len(i.get("children") or []) for i in items)
+    def kid_count(c):
+        return 1 + len(c.get("children") or []) if isinstance(c, dict) else 1
+    n = sum(1 + sum(kid_count(c) for c in (i.get("children") or [])) for i in items)
     count = f"{n} entries" if n != 1 else "1 entry"
     rows = []
     for i in items:
         kids = i.get("children") or []
         if kids:
-            sub = "\n".join(f"              <li>{esc(c)}</li>" for c in kids)
+            sub_rows = []
+            for c in kids:
+                if isinstance(c, dict) and c.get("children"):
+                    # Third level: indented with the same .book-toc-sub style as level 2.
+                    gsub = "\n".join(f"                  <li>{esc(g)}</li>" for g in c["children"])
+                    sub_rows.append(
+                        f'              <li>{esc(c["label"])}\n'
+                        f'                <ul class="book-toc-sub">\n{gsub}\n                </ul>\n'
+                        f'              </li>'
+                    )
+                else:
+                    label = c["label"] if isinstance(c, dict) else c
+                    sub_rows.append(f"              <li>{esc(label)}</li>")
+            sub = "\n".join(sub_rows)
             rows.append(
                 f'          <li class="book-toc-group">{esc(i["label"])}\n'
                 f'            <ul class="book-toc-sub">\n{sub}\n            </ul>\n'

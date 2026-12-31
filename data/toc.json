@@ -8121,11 +8121,47 @@
    "children": [
     "Dedication",
     "Preface",
-    "Part I",
-    "Part II",
-    "Part III — Worship of the Virgin Mary",
+    {
+     "label": "Part I",
+     "children": [
+      "Chapter I — Introduction and Plan of the Work",
+      "Chapter II — Evidence of Holy Scripture",
+      "Chapter III — Evidence of Primitive Writers and Apostolic Fathers",
+      "Chapter IV — Evidence of the Fathers of the Second, Third, and Fourth Centuries"
+     ]
+    },
+    {
+     "label": "Part II",
+     "children": [
+      "Chapter I — State of Worship at the Time of the Reformation",
+      "Chapter II — Council of Trent",
+      "Chapter III — Present Worship in the Church of Rome"
+     ]
+    },
+    {
+     "label": "Part III — Worship of the Virgin Mary",
+     "children": [
+      "Chapter I — Introductory Remarks and Evidence of Holy Scripture",
+      "Chapter II — Evidence of Primitive Writers",
+      "Chapter III — Assumption of the Virgin Mary",
+      "Chapter IV — Councils of Constantinople, Ephesus, and Chalcedon",
+      "Chapter V — Present Authorized Worship of the Virgin and Later Writers"
+     ]
+    },
     "Conclusion",
-    "Appendix"
+    {
+     "label": "Appendix",
+     "children": [
+      "Note. — Pages 107 and 110",
+      "Note. — Page 134",
+      "Note. — Page 151",
+      "Note. — Page 165",
+      "Note. — Page 176",
+      "Note. — Page 181",
+      "Note. — Page 231 (Decree of the Council of Trent)",
+      "Note. — Pages 369 and 390"
+     ]
+    }
    ]
   },
   {
@@ -8133,24 +8169,101 @@
    "children": [
     "Dedication",
     "Introduction",
-    "Part I — Present Worship of the Virgin",
-    "Part II — Evidence of Holy Scripture and the Assumption",
-    "Part III — Evidence of the Early Church Down to the Council of Nicæa",
-    "Part IV — From the Council of Nicæa to the End of the Fourth Century",
-    "Part V — Evidence of the Fifth Century",
+    {
+     "label": "Part I — Present Worship of the Virgin",
+     "children": [
+      "Chapter I — Authorized and Enjoined Worship",
+      "Chapter II — Public Worship of the Virgin Continued",
+      "Chapter III — Present Doctrine of the Church of Rome"
+     ]
+    },
+    {
+     "label": "Part II — Evidence of Holy Scripture and the Assumption",
+     "children": [
+      "Chapter I — Evidence of Holy Scripture",
+      "Chapter II — Assumption of the Virgin Mary"
+     ]
+    },
+    {
+     "label": "Part III — Evidence of the Early Church Down to the Council of Nicæa",
+     "children": [
+      "Chapter I — Ancient Creeds and Apostolic Fathers",
+      "Chapter II — Evidence to the Close of the Second Century",
+      "Chapter III — Evidence Through the Third Century",
+      "Chapter IV — Evidence of the Fourth Century, Down to the Council of Nicæa"
+     ]
+    },
+    {
+     "label": "Part IV — From the Council of Nicæa to the End of the Fourth Century",
+     "children": [
+      "Chapter I — Cyril of Jerusalem, Hilary, Macarius, and Epiphanius",
+      "Chapter II — Basil, Gregory of Nazianzum, Ephraim, and Gregory of Nyssa",
+      "Chapter III — St. Ambrose, A.D. 397"
+     ]
+    },
+    {
+     "label": "Part V — Evidence of the Fifth Century",
+     "children": [
+      "Chapter I — St. Chrysostom and John Cassian",
+      "Chapter II — St. Augustine",
+      "Chapter III — St. Jerome, Basil of Seleucia, Orosius, and Sedulius",
+      "Chapter IV — Councils of Constantinople, Ephesus, and Chalcedon",
+      "Chapter V — Isidore of Pelusium, Theodoret, Prosper, and Vincentius Lirinensis",
+      "Chapter VI — Cyril of Alexandria",
+      "Chapter VII — Pope Leo and Subsequent Popes"
+     ]
+    },
     "Conclusion",
-    "Appendix"
+    {
+     "label": "Appendix",
+     "children": [
+      "Appendix A — Alphonsus Liguori",
+      "Appendix B — Gregory Thaumaturgus",
+      "Appendix C — Gregory of Nazianzum",
+      "Appendix D — Gregory of Nazianzum (Continued)",
+      "Appendix E — Cyril of Alexandria",
+      "Appendix F — Mary, the Egyptian"
+     ]
+    }
    ]
   },
   {
    "label": "Treatise III: The Image-Worship of the Church of Rome",
    "children": [
     "Dedication",
-    "Preface",
+    {
+     "label": "Preface",
+     "children": [
+      "Irreconcileable Doctrines of the Church of Rome"
+     ]
+    },
     "Introduction",
-    "Part I — Doctrine and Practice of the Church of Rome Before the Reformation",
-    "Part II — Council of Trent, and Present Doctrine and Practice",
-    "Part III — Evidence of Holy Scripture and of the Primitive Church",
+    {
+     "label": "Part I — Doctrine and Practice of the Church of Rome Before the Reformation",
+     "children": [
+      "Chapter I — Proceedings of the Second Council of Nicæa",
+      "Chapter II — Proceedings of the Second Council of Nicæa (Continued)",
+      "Chapter III — Resistance to the Decrees of the Second Nicene Council"
+     ]
+    },
+    {
+     "label": "Part II — Council of Trent, and Present Doctrine and Practice",
+     "children": [
+      "Chapter I — Decrees of the Council of Trent",
+      "Chapter II — Pagan Worship of Idols and Romish Worship of Images",
+      "Chapter III — True Intent and Meaning of the Tridentine Decree: Bellarmin",
+      "Chapter IV — Testimony of Thomas Aquinas, Bonaventura, Lyndwode, and Naclantus",
+      "Chapter V — Present Liturgy and Religious Services of the Church of Rome"
+     ]
+    },
+    {
+     "label": "Part III — Evidence of Holy Scripture and of the Primitive Church",
+     "children": [
+      "Chapter I — Evidence of Holy Scripture",
+      "Chapter II — Evidence of the Primitive Church Down to the First Council of Nicæa",
+      "Chapter III — Evidence from the First to the Second Council of Nicæa"
+     ]
+    },
     "Conclusion"
    ]
   }

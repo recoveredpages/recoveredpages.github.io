@@ -106,6 +106,11 @@ def clean(nodes, book, top=False):
         out.append({'label': lab, 'children': clean(kids, book)})
     return out
 
+# Books whose contents stay at two levels even when their EPUB nav has a third.
+# Dorchester is held at two levels because several of its third-level section
+# titles carry scan errors in the EPUB nav (e.g. "Jesiiit", "Stindering").
+MAX_DEPTH = {'dorchester': 2}
+
 def build(nodes, book):
     nodes = clean(nodes, book, top=True)
     # unwrap single wrappers repeatedly
@@ -124,14 +129,29 @@ def build(nodes, book):
             for c in n['children']:
                 if is_boiler(c['label']):
                     continue
-                kids.append(c['label'])
+                # Keep a third level (e.g. Treatise > Part > Chapter) when the EPUB nav has one.
+                grand = [g['label'].strip() for g in c['children'] if not is_boiler(g['label'])]
+                if MAX_DEPTH.get(book.get('slug'), 3) < 3:
+                    grand = []
+                if grand:
+                    kids.append({'label': c['label'], 'children': grand})
+                else:
+                    kids.append(c['label'])
             if kids:
                 item['children'] = kids
         result.append(item)
     return result
 
 def count(items):
-    return sum(1 + len(i.get('children', [])) for i in items)
+    n = 0
+    for i in items:
+        n += 1
+        for c in i.get('children', []):
+            if isinstance(c, dict):
+                n += 1 + len(c.get('children', []))
+            else:
+                n += 1
+    return n
 
 def load_epub_titles(epub_dir, books):
     """dc:title of each EPUB, used (with the site title) to spot title-page entries."""
@@ -169,7 +189,12 @@ if __name__ == '__main__':
         for i in items:
             print('   -', i['label'], f"[+{len(i['children'])}]" if i.get('children') else '')
             for c in i.get('children', []):
-                print('       *', c)
+                if isinstance(c, dict):
+                    print('       *', c['label'], f"[+{len(c['children'])}]")
+                    for g in c['children']:
+                        print('           -', g)
+                else:
+                    print('       *', c)
     if len(sys.argv) > 2:
         ordered = {b['slug']: res[b['slug']] for b in books}
         with open(sys.argv[2], 'w', encoding='utf-8') as f:
