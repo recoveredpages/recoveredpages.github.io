@@ -1158,7 +1158,7 @@
     <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/edgar.jpg" type="image/jpeg"/>
     <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/edgar.jpg" type="image/jpeg"/>
     <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Edgar-The-Variations-of-Popery.epub" type="application/epub+zip" title="EPUB (1.2 MB)"/>
-    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Edgar-The-Variations-of-Popery.pdf" type="application/pdf" title="PDF (5.2 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Edgar-The-Variations-of-Popery.pdf" type="application/pdf" title="PDF (4.9 MB)"/>
   </entry>
   <entry>
     <id>https://recoveredpages.github.io/books/elliott.html</id>
