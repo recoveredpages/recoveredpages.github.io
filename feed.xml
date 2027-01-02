@@ -3,10 +3,37 @@
   <id>https://recoveredpages.github.io/feed.xml</id>
   <title>Recovered Pages</title>
   <subtitle>Classic public-domain books, recovered and freshly typeset, free forever</subtitle>
-  <updated>2026-12-29T00:00:00Z</updated>
+  <updated>2027-01-02T00:00:00Z</updated>
   <link rel="self" type="application/atom+xml" href="https://recoveredpages.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://recoveredpages.github.io/"/>
   <author><name>Recovered Pages</name></author>
+  <entry>
+    <id>https://recoveredpages.github.io/books/prescottfi1.html</id>
+    <title>History of the Reign of Ferdinand and Isabella the Catholic, Vol. I — William H. Prescott</title>
+    <author><name>William H. Prescott</name></author>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://recoveredpages.github.io/books/prescottfi1.html"/>
+    <category term="history" label="History"/>
+    <summary>William H. Prescott’s classic history of the Catholic Monarchs, whose reign united Spain. Volume I covers Castile and Aragon before the union, Isabella’s youth and accession, the war of the succession, and the reforms and early wars of the joint reign, with Prescott’s full notes.</summary>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/prescottfi2.html</id>
+    <title>History of the Reign of Ferdinand and Isabella the Catholic, Vol. II — William H. Prescott</title>
+    <author><name>William H. Prescott</name></author>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://recoveredpages.github.io/books/prescottfi2.html"/>
+    <category term="history" label="History"/>
+    <summary>The second volume of Prescott’s history of Ferdinand and Isabella takes in the fall of Granada, the voyages of Columbus, the Inquisition throughout Ferdinand’s dominions, the Portuguese voyages of discovery, and Gonsalvo de Córdoba’s campaigns in Italy, with Prescott’s full notes.</summary>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/prescottfi3.html</id>
+    <title>History of the Reign of Ferdinand and Isabella the Catholic, Vol. III — William H. Prescott</title>
+    <author><name>William H. Prescott</name></author>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://recoveredpages.github.io/books/prescottfi3.html"/>
+    <category term="history" label="History"/>
+    <summary>The final volume of Prescott’s history of Ferdinand and Isabella follows the reign from the last years of Columbus and Gonsalvo de Córdoba through the death of Isabella, the troubled regency, Cardinal Ximenes and the conquest of Navarre, to the death of Ferdinand and Prescott’s closing review of the reign. It includes the frontispiece portrait of Columbus and Prescott’s full notes.</summary>
+  </entry>
   <entry>
     <id>https://recoveredpages.github.io/books/jenkins.html</id>
     <title>The Privilege of Peter, and the Claims of the Roman Church Confronted with the Scriptures, the Councils, and the Testimony of the Popes Themselves — Robert Charles Jenkins</title>

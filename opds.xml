@@ -3,11 +3,62 @@
   <id>https://recoveredpages.github.io/opds.xml</id>
   <title>Recovered Pages — Complete Library</title>
   <subtitle>Classic public-domain books, recovered and freshly typeset, free forever</subtitle>
-  <updated>2026-12-29T00:00:00Z</updated>
+  <updated>2027-01-02T00:00:00Z</updated>
   <link rel="self" href="https://recoveredpages.github.io/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://recoveredpages.github.io/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="alternate" href="https://recoveredpages.github.io/" type="text/html"/>
   <author><name>Recovered Pages</name></author>
+  <entry>
+    <id>https://recoveredpages.github.io/books/prescottfi1.html</id>
+    <title>History of the Reign of Ferdinand and Isabella the Catholic, Vol. I</title>
+    <author><name>William H. Prescott</name></author>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <dc:issued>1872</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <summary>William H. Prescott’s classic history of the Catholic Monarchs, whose reign united Spain. Volume I covers Castile and Aragon before the union, Isabella’s youth and accession, the war of the succession, and the reforms and early wars of the joint reign, with Prescott’s full notes.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/prescottfi1.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/prescottfi1.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/prescottfi1.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Prescott-Ferdinand-and-Isabella-Vol-1.epub" type="application/epub+zip" title="EPUB (3.0 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Prescott-Ferdinand-and-Isabella-Vol-1.pdf" type="application/pdf" title="PDF (4.6 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/prescottfi2.html</id>
+    <title>History of the Reign of Ferdinand and Isabella the Catholic, Vol. II</title>
+    <author><name>William H. Prescott</name></author>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <dc:issued>1872</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <summary>The second volume of Prescott’s history of Ferdinand and Isabella takes in the fall of Granada, the voyages of Columbus, the Inquisition throughout Ferdinand’s dominions, the Portuguese voyages of discovery, and Gonsalvo de Córdoba’s campaigns in Italy, with Prescott’s full notes.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/prescottfi2.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/prescottfi2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/prescottfi2.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Prescott-Ferdinand-and-Isabella-Vol-2.epub" type="application/epub+zip" title="EPUB (1.3 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Prescott-Ferdinand-and-Isabella-Vol-2.pdf" type="application/pdf" title="PDF (2.8 MB)"/>
+  </entry>
+  <entry>
+    <id>https://recoveredpages.github.io/books/prescottfi3.html</id>
+    <title>History of the Reign of Ferdinand and Isabella the Catholic, Vol. III</title>
+    <author><name>William H. Prescott</name></author>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <dc:issued>1872</dc:issued>
+    <dc:language>en</dc:language>
+    <dc:publisher>Recovered Pages</dc:publisher>
+    <category term="history" label="History"/>
+    <category term="spain-and-the-spanish-conquest" label="Spain and the Spanish Conquest"/>
+    <summary>The final volume of Prescott’s history of Ferdinand and Isabella follows the reign from the last years of Columbus and Gonsalvo de Córdoba through the death of Isabella, the troubled regency, Cardinal Ximenes and the conquest of Navarre, to the death of Ferdinand and Prescott’s closing review of the reign. It includes the frontispiece portrait of Columbus and Prescott’s full notes.</summary>
+    <link rel="alternate" href="https://recoveredpages.github.io/books/prescottfi3.html" type="text/html"/>
+    <link rel="http://opds-spec.org/image" href="https://recoveredpages.github.io/images/covers/prescottfi3.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://recoveredpages.github.io/images/covers/prescottfi3.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Prescott-Ferdinand-and-Isabella-Vol-3.epub" type="application/epub+zip" title="EPUB (2.1 MB)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://github.com/recoveredpages/recoveredpages.github.io/releases/download/books-v1/Prescott-Ferdinand-and-Isabella-Vol-3.pdf" type="application/pdf" title="PDF (3.9 MB)"/>
+  </entry>
   <entry>
     <id>https://recoveredpages.github.io/books/jenkins.html</id>
     <title>The Privilege of Peter, and the Claims of the Roman Church Confronted with the Scriptures, the Councils, and the Testimony of the Popes Themselves</title>

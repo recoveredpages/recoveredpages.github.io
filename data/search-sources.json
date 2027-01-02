@@ -373,6 +373,18 @@
     "jenkins": {
       "file": "Jenkins-Privilege-of-Peter.epub",
       "sha256": "3ef45f402d75799d2ca9a26d277e411a515f4685be99faa37dc04c9ff864fd9d"
+    },
+    "prescottfi1": {
+      "file": "Prescott-Ferdinand-and-Isabella-Vol-1.epub",
+      "sha256": "98f32da59de3402f428e521fd237d49542122e25447ff504259830b58c694f52"
+    },
+    "prescottfi2": {
+      "file": "Prescott-Ferdinand-and-Isabella-Vol-2.epub",
+      "sha256": "fb8661d3dd5c4684a828664368500dfe7d5286c8ee646a60a5d30abd6e8c9613"
+    },
+    "prescottfi3": {
+      "file": "Prescott-Ferdinand-and-Isabella-Vol-3.epub",
+      "sha256": "a8a74f970ddeaa8a9968d316f1ce80e77ceb345a0ffc1b71482d912c2f00f8b3"
     }
   }
 }
